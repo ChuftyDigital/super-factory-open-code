@@ -1,0 +1,498 @@
+{
+  "last_node_id": 100,
+  "last_link_id": 150,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "Note",
+      "pos": [50, 50],
+      "size": [600, 200],
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": ["MASTER AUTOMATED WORKFLOW\n\nPhase 1: Generate 3 Reference Images\nPhase 2: Use References with IPAdapter\nPhase 3: Generate Bulk Content\n\nThis workflow automatically generates reference images and uses them for consistent character generation."],
+      "title": "Workflow Instructions"
+    },
+    {
+      "id": 2,
+      "type": "CheckpointLoaderSimple",
+      "pos": [50, 300],
+      "size": [320, 100],
+      "inputs": [],
+      "outputs": [
+        {"name": "MODEL", "type": "MODEL", "links": [1, 50, 51, 52]},
+        {"name": "CLIP", "type": "CLIP", "links": [2, 53, 54, 55]},
+        {"name": "VAE", "type": "VAE", "links": [3, 56, 57, 58]}
+      ],
+      "widgets_values": ["z_image_bf16.safetensors"],
+      "title": "Load Z-Image Base (Reference Gen)"
+    },
+    {
+      "id": 3,
+      "type": "StringConstant",
+      "pos": [50, 450],
+      "size": [400, 100],
+      "inputs": [],
+      "outputs": [{"name": "STRING", "type": "STRING", "links": [4]}],
+      "widgets_values": ["Professional portrait of {name}, {age}-year-old {ethnicity} woman. {hair_color} {hair_length} {hair_texture} hair, {eye_color} eyes, {skin_tone} skin. Front-facing headshot, neutral expression, soft studio lighting, photorealistic, 8k, sharp focus, neutral background."],
+      "title": "Reference 1 Prompt (Front)"
+    },
+    {
+      "id": 4,
+      "type": "StringConstant",
+      "pos": [50, 570],
+      "size": [400, 100],
+      "inputs": [],
+      "outputs": [{"name": "STRING", "type": "STRING", "links": [5]}],
+      "widgets_values": ["Professional portrait of {name}, {age}-year-old {ethnicity} woman. {hair_color} {hair_length} {hair_texture} hair, {eye_color} eyes, {skin_tone} skin. Three-quarter angle, slight smile, side lighting showing facial structure, photorealistic, 8k, sharp focus."],
+      "title": "Reference 2 Prompt (Angle)"
+    },
+    {
+      "id": 5,
+      "type": "StringConstant",
+      "pos": [50, 690],
+      "size": [400, 100],
+      "inputs": [],
+      "outputs": [{"name": "STRING", "type": "STRING", "links": [6]}],
+      "widgets_values": ["Professional portrait of {name}, {age}-year-old {ethnicity} woman. {hair_color} {hair_length} {hair_texture} hair, {eye_color} eyes, {skin_tone} skin. Natural pose, warm genuine smile, window light, photorealistic, 8k, approachable expression."],
+      "title": "Reference 3 Prompt (Natural)"
+    },
+    {
+      "id": 6,
+      "type": "CLIPTextEncode",
+      "pos": [500, 450],
+      "size": [400, 200],
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 2}],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [7]}],
+      "widgets_values": [""],
+      "title": "Encode Ref 1 Prompt"
+    },
+    {
+      "id": 7,
+      "type": "CLIPTextEncode",
+      "pos": [500, 670],
+      "size": [400, 200],
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 53}],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [8]}],
+      "widgets_values": [""],
+      "title": "Encode Ref 2 Prompt"
+    },
+    {
+      "id": 8,
+      "type": "CLIPTextEncode",
+      "pos": [500, 890],
+      "size": [400, 200],
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 54}],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [9]}],
+      "widgets_values": [""],
+      "title": "Encode Ref 3 Prompt"
+    },
+    {
+      "id": 9,
+      "type": "CLIPTextEncode",
+      "pos": [500, 1110],
+      "size": [400, 150],
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 55}],
+      "outputs": [
+        {"name": "CONDITIONING", "type": "CONDITIONING", "links": [10, 11, 12]}
+      ],
+      "widgets_values": ["blurry, low quality, cartoon, anime, distorted face, bad anatomy, multiple faces"],
+      "title": "Negative Prompt (All)"
+    },
+    {
+      "id": 10,
+      "type": "EmptyLatentImage",
+      "pos": [50, 900],
+      "size": [320, 110],
+      "inputs": [],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [13, 14, 15]}],
+      "widgets_values": [1024, 1024, 1],
+      "title": "Empty Latent (1024x1024)"
+    },
+    {
+      "id": 11,
+      "type": "KSampler",
+      "pos": [950, 450],
+      "size": [320, 470],
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 1},
+        {"name": "positive", "type": "CONDITIONING", "link": 7},
+        {"name": "negative", "type": "CONDITIONING", "link": 10},
+        {"name": "latent_image", "type": "LATENT", "link": 13}
+      ],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [16]}],
+      "widgets_values": [11111, "randomize", 12, 1.0, "dpmpp_2m", "beta", 1.0, 1024, 1024],
+      "title": "Generate Reference 1"
+    },
+    {
+      "id": 12,
+      "type": "KSampler",
+      "pos": [950, 670],
+      "size": [320, 470],
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 50},
+        {"name": "positive", "type": "CONDITIONING", "link": 8},
+        {"name": "negative", "type": "CONDITIONING", "link": 11},
+        {"name": "latent_image", "type": "LATENT", "link": 14}
+      ],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [17]}],
+      "widgets_values": [22222, "randomize", 12, 1.0, "dpmpp_2m", "beta", 1.0, 1024, 1024],
+      "title": "Generate Reference 2"
+    },
+    {
+      "id": 13,
+      "type": "KSampler",
+      "pos": [950, 890],
+      "size": [320, 470],
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 51},
+        {"name": "positive", "type": "CONDITIONING", "link": 9},
+        {"name": "negative", "type": "CONDITIONING", "link": 12},
+        {"name": "latent_image", "type": "LATENT", "link": 15}
+      ],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [18]}],
+      "widgets_values": [33333, "randomize", 12, 1.0, "dpmpp_2m", "beta", 1.0, 1024, 1024],
+      "title": "Generate Reference 3"
+    },
+    {
+      "id": 14,
+      "type": "VAEDecode",
+      "pos": [1350, 450],
+      "size": [210, 50],
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 16},
+        {"name": "vae", "type": "VAE", "link": 3}
+      ],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [19, 20]}],
+      "title": "Decode Reference 1"
+    },
+    {
+      "id": 15,
+      "type": "VAEDecode",
+      "pos": [1350, 670],
+      "size": [210, 50],
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 17},
+        {"name": "vae", "type": "VAE", "link": 56}
+      ],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [21, 22]}],
+      "title": "Decode Reference 2"
+    },
+    {
+      "id": 16,
+      "type": "VAEDecode",
+      "pos": [1350, 890],
+      "size": [210, 50],
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 18},
+        {"name": "vae", "type": "VAE", "link": 57}
+      ],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [23, 24]}],
+      "title": "Decode Reference 3"
+    },
+    {
+      "id": 17,
+      "type": "SaveImage",
+      "pos": [1650, 450],
+      "size": [320, 280],
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 19}],
+      "outputs": [],
+      "widgets_values": ["reference_face_01"],
+      "title": "Save Reference 1"
+    },
+    {
+      "id": 18,
+      "type": "SaveImage",
+      "pos": [1650, 670],
+      "size": [320, 280],
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 21}],
+      "outputs": [],
+      "widgets_values": ["reference_face_02"],
+      "title": "Save Reference 2"
+    },
+    {
+      "id": 19,
+      "type": "SaveImage",
+      "pos": [1650, 890],
+      "size": [320, 280],
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 23}],
+      "outputs": [],
+      "widgets_values": ["reference_face_03"],
+      "title": "Save Reference 3"
+    },
+    {
+      "id": 20,
+      "type": "LoadImage",
+      "pos": [2100, 100],
+      "size": [320, 280],
+      "inputs": [],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [25, 26]},
+        {"name": "MASK", "type": "MASK", "links": []}
+      ],
+      "widgets_values": ["reference_face_01.png", "image"],
+      "title": "Load Reference 1 (Face)"
+    },
+    {
+      "id": 21,
+      "type": "LoadImage",
+      "pos": [2100, 420],
+      "size": [320, 280],
+      "inputs": [],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [27, 28]},
+        {"name": "MASK", "type": "MASK", "links": []}
+      ],
+      "widgets_values": ["reference_face_02.png", "image"],
+      "title": "Load Reference 2 (Face)"
+    },
+    {
+      "id": 22,
+      "type": "LoadImage",
+      "pos": [2100, 740],
+      "size": [320, 280],
+      "inputs": [],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [29, 30]},
+        {"name": "MASK", "type": "MASK", "links": []}
+      ],
+      "widgets_values": ["reference_face_03.png", "image"],
+      "title": "Load Reference 3 (Face)"
+    },
+    {
+      "id": 23,
+      "type": "IPAdapterModelLoader",
+      "pos": [2100, 1060],
+      "size": [320, 60],
+      "inputs": [],
+      "outputs": [{"name": "IPADAPTER", "type": "IPADAPTER", "links": [31, 32, 33]}],
+      "widgets_values": ["ip-adapter-plus_sd15.bin"],
+      "title": "Load IPAdapter Model"
+    },
+    {
+      "id": 24,
+      "type": "CLIPVisionLoader",
+      "pos": [2100, 1160],
+      "size": [320, 60],
+      "inputs": [],
+      "outputs": [{"name": "CLIP_VISION", "type": "CLIP_VISION", "links": [34, 35, 36]}],
+      "widgets_values": ["CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors"],
+      "title": "Load CLIP Vision"
+    },
+    {
+      "id": 25,
+      "type": "CheckpointLoaderSimple",
+      "pos": [2100, 1280],
+      "size": [320, 100],
+      "inputs": [],
+      "outputs": [
+        {"name": "MODEL", "type": "MODEL", "links": [37]},
+        {"name": "CLIP", "type": "CLIP", "links": [38, 39]},
+        {"name": "VAE", "type": "VAE", "links": [40]}
+      ],
+      "widgets_values": ["z_image_turbo_bf16.safetensors"],
+      "title": "Load Z-Image Turbo (Bulk Gen)"
+    },
+    {
+      "id": 26,
+      "type": "IPAdapterAdvanced",
+      "pos": [2550, 100],
+      "size": [320, 280],
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 37},
+        {"name": "ipadapter", "type": "IPADAPTER", "link": 31},
+        {"name": "image", "type": "IMAGE", "link": 25},
+        {"name": "clip_vision", "type": "CLIP_VISION", "link": 34}
+      ],
+      "outputs": [
+        {"name": "MODEL", "type": "MODEL", "links": [41]},
+        {"name": "ipadapter_out", "type": "IPADAPTER_OUT", "links": []}
+      ],
+      "widgets_values": ["IPAdapter", 0.7, 0.3, 1.0, "original", "mean", 0.0, 1.0],
+      "title": "IPAdapter Ref 1 (Weight 0.7)"
+    },
+    {
+      "id": 27,
+      "type": "IPAdapterAdvanced",
+      "pos": [2550, 420],
+      "size": [320, 280],
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 41},
+        {"name": "ipadapter", "type": "IPADAPTER", "link": 32},
+        {"name": "image", "type": "IMAGE", "link": 27},
+        {"name": "clip_vision", "type": "CLIP_VISION", "link": 35}
+      ],
+      "outputs": [
+        {"name": "MODEL", "type": "MODEL", "links": [42]},
+        {"name": "ipadapter_out", "type": "IPADAPTER_OUT", "links": []}
+      ],
+      "widgets_values": ["IPAdapter", 0.5, 0.3, 1.0, "original", "mean", 0.0, 1.0],
+      "title": "IPAdapter Ref 2 (Weight 0.5)"
+    },
+    {
+      "id": 28,
+      "type": "IPAdapterAdvanced",
+      "pos": [2550, 740],
+      "size": [320, 280],
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 42},
+        {"name": "ipadapter", "type": "IPADAPTER", "link": 33},
+        {"name": "image", "type": "IMAGE", "link": 29},
+        {"name": "clip_vision", "type": "CLIP_VISION", "link": 36}
+      ],
+      "outputs": [
+        {"name": "MODEL", "type": "MODEL", "links": [43]},
+        {"name": "ipadapter_out", "type": "IPADAPTER_OUT", "links": []}
+      ],
+      "widgets_values": ["IPAdapter", 0.4, 0.3, 1.0, "original", "mean", 0.0, 1.0],
+      "title": "IPAdapter Ref 3 (Weight 0.4)"
+    },
+    {
+      "id": 29,
+      "type": "CLIPTextEncode",
+      "pos": [3000, 100],
+      "size": [400, 200],
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 38}],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [44]}],
+      "widgets_values": ["Professional portrait, {content_prompt}, photorealistic, 8k quality"],
+      "title": "Bulk Generation Prompt"
+    },
+    {
+      "id": 30,
+      "type": "CLIPTextEncode",
+      "pos": [3000, 350],
+      "size": [400, 150],
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 39}],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [45]}],
+      "widgets_values": ["blurry, low quality, distorted, bad anatomy, inconsistent face"],
+      "title": "Negative Prompt (Bulk)"
+    },
+    {
+      "id": 31,
+      "type": "EmptyLatentImage",
+      "pos": [3000, 550],
+      "size": [320, 110],
+      "inputs": [],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [46]}],
+      "widgets_values": [1024, 1536, 1],
+      "title": "Empty Latent (Portrait)"
+    },
+    {
+      "id": 32,
+      "type": "KSampler",
+      "pos": [3500, 100],
+      "size": [320, 470],
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 43},
+        {"name": "positive", "type": "CONDITIONING", "link": 44},
+        {"name": "negative", "type": "CONDITIONING", "link": 45},
+        {"name": "latent_image", "type": "LATENT", "link": 46}
+      ],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [47]}],
+      "widgets_values": [99999, "randomize", 8, 1.0, "dpmpp_2m", "beta", 1.0, 1024, 1536],
+      "title": "Bulk Generation (Z-Image Turbo, 8 steps)"
+    },
+    {
+      "id": 33,
+      "type": "VAEDecode",
+      "pos": [3900, 100],
+      "size": [210, 50],
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 47},
+        {"name": "vae", "type": "VAE", "link": 40}
+      ],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [48]}],
+      "title": "Decode Bulk Image"
+    },
+    {
+      "id": 34,
+      "type": "SaveImage",
+      "pos": [4200, 100],
+      "size": [320, 280],
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 48}],
+      "outputs": [],
+      "widgets_values": ["bulk_generated"],
+      "title": "Save Bulk Image"
+    }
+  ],
+  "links": [
+    [1, 2, 0, 11, 0, "MODEL"],
+    [2, 2, 1, 6, 0, "CLIP"],
+    [3, 2, 2, 14, 1, "VAE"],
+    [4, 3, 0, 6, 0, "STRING"],
+    [5, 4, 0, 7, 0, "STRING"],
+    [6, 5, 0, 8, 0, "STRING"],
+    [7, 6, 0, 11, 1, "CONDITIONING"],
+    [8, 7, 0, 12, 1, "CONDITIONING"],
+    [9, 8, 0, 13, 1, "CONDITIONING"],
+    [10, 9, 0, 11, 2, "CONDITIONING"],
+    [11, 9, 0, 12, 2, "CONDITIONING"],
+    [12, 9, 0, 13, 2, "CONDITIONING"],
+    [13, 10, 0, 11, 3, "LATENT"],
+    [14, 10, 0, 12, 3, "LATENT"],
+    [15, 10, 0, 13, 3, "LATENT"],
+    [16, 11, 0, 14, 0, "LATENT"],
+    [17, 12, 0, 15, 0, "LATENT"],
+    [18, 13, 0, 16, 0, "LATENT"],
+    [19, 14, 0, 17, 0, "IMAGE"],
+    [20, 14, 0, 20, 0, "IMAGE"],
+    [21, 15, 0, 18, 0, "IMAGE"],
+    [22, 15, 0, 21, 0, "IMAGE"],
+    [23, 16, 0, 19, 0, "IMAGE"],
+    [24, 16, 0, 22, 0, "IMAGE"],
+    [25, 20, 0, 26, 2, "IMAGE"],
+    [26, 20, 0, 26, 2, "IMAGE"],
+    [27, 21, 0, 27, 2, "IMAGE"],
+    [28, 21, 0, 27, 2, "IMAGE"],
+    [29, 22, 0, 28, 2, "IMAGE"],
+    [30, 22, 0, 28, 2, "IMAGE"],
+    [31, 23, 0, 26, 1, "IPADAPTER"],
+    [32, 23, 0, 27, 1, "IPADAPTER"],
+    [33, 23, 0, 28, 1, "IPADAPTER"],
+    [34, 24, 0, 26, 3, "CLIP_VISION"],
+    [35, 24, 0, 27, 3, "CLIP_VISION"],
+    [36, 24, 0, 28, 3, "CLIP_VISION"],
+    [37, 25, 0, 26, 0, "MODEL"],
+    [38, 25, 1, 29, 0, "CLIP"],
+    [39, 25, 1, 30, 0, "CLIP"],
+    [40, 25, 2, 33, 1, "VAE"],
+    [41, 26, 0, 27, 0, "MODEL"],
+    [42, 27, 0, 28, 0, "MODEL"],
+    [43, 28, 0, 32, 0, "MODEL"],
+    [44, 29, 0, 32, 1, "CONDITIONING"],
+    [45, 30, 0, 32, 2, "CONDITIONING"],
+    [46, 31, 0, 32, 3, "LATENT"],
+    [47, 32, 0, 33, 0, "LATENT"],
+    [48, 33, 0, 34, 0, "IMAGE"],
+    [50, 2, 0, 12, 0, "MODEL"],
+    [51, 2, 0, 13, 0, "MODEL"],
+    [52, 2, 0, 13, 0, "MODEL"],
+    [53, 2, 1, 7, 0, "CLIP"],
+    [54, 2, 1, 8, 0, "CLIP"],
+    [55, 2, 1, 9, 0, "CLIP"],
+    [56, 2, 2, 15, 1, "VAE"],
+    [57, 2, 2, 16, 1, "VAE"],
+    [58, 2, 2, 16, 1, "VAE"]
+  ],
+  "groups": [
+    {
+      "title": "PHASE 1: Generate Reference Images (Z-Image Base, 12 steps)",
+      "bounding": [25, 25, 1950, 1300],
+      "color": "#3f789e"
+    },
+    {
+      "title": "PHASE 2: Load References & Apply IPAdapter",
+      "bounding": [2050, 25, 850, 1400],
+      "color": "#6b8f37"
+    },
+    {
+      "title": "PHASE 3: Bulk Content Generation (Z-Image Turbo, 8 steps)",
+      "bounding": [2950, 25, 1600, 600],
+      "color": "#8f6b37"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "workflow_docs": "Complete Automated Workflow - Generate references then bulk content"
+  },
+  "version": 0.4
+}

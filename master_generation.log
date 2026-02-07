@@ -1,0 +1,112 @@
+2026-02-06 03:36:41,163 - INFO - DRY RUN MODE - Checking setup only
+2026-02-06 03:36:41,164 - INFO - Loaded persona: ISABELLA REYES (char_001)
+2026-02-06 03:36:41,164 - INFO - Loaded persona: ARABELLA PEMBERTON-CLARKE (char_002)
+2026-02-06 03:36:41,165 - INFO - Loaded persona: GIADA VALENTINI (char_003)
+2026-02-06 03:36:41,165 - INFO - Loaded persona: SASHA VOLKOV (char_004)
+2026-02-06 03:36:41,165 - INFO - Loaded persona: ZARA MITCHELL (char_005)
+2026-02-06 03:36:41,166 - INFO - Loaded persona: SAKURA TANAKA (char_006)
+2026-02-06 03:36:41,166 - INFO - Loaded persona: AMÉLIE ROUSSEAU (char_007)
+2026-02-06 03:36:41,166 - INFO - Loaded persona: DAKOTA ROSE (char_008)
+2026-02-06 03:36:41,167 - INFO - Loaded persona: VALENTINA SOUSA (char_009)
+2026-02-06 03:36:41,167 - INFO - Loaded persona: PRIYA SHARMA (char_010)
+2026-02-06 03:36:41,167 - INFO - Loaded persona: LUNA HART (char_011)
+2026-02-06 03:36:41,168 - INFO - Loaded persona: MEI LIN CHEN (char_012)
+2026-02-06 03:36:41,168 - INFO - Loaded persona: NATASHA VOLKOV (char_013)
+2026-02-06 03:36:41,168 - INFO - Loaded persona: CHLOE WILLIAMS (char_014)
+2026-02-06 03:36:41,168 - INFO - Loaded persona: SIENNA BROOKS (char_015)
+2026-02-06 03:36:41,169 - INFO - Loaded persona: JASMINE NGUYEN (char_016)
+2026-02-06 03:36:41,169 - INFO - Loaded persona: XIMENA MORALES (char_017)
+2026-02-06 03:36:41,169 - INFO - Loaded persona: SCARLETT MONROE (char_018)
+2026-02-06 03:36:41,170 - INFO - Loaded persona: EBONY JACKSON (char_019)
+2026-02-06 03:36:41,170 - INFO - Loaded persona: LENA KOZLOV (char_020)
+2026-02-06 03:36:41,170 - INFO - Loaded persona: YUKI NAKAMURA (char_021)
+2026-02-06 03:36:41,170 - INFO - 
+Found 21 personas
+2026-02-06 03:36:41,171 - INFO -   ISABELLA REYES: MISSING IMAGES
+2026-02-06 03:36:41,171 - INFO -     - char_001_face_01.png
+2026-02-06 03:36:41,171 - INFO -     - char_001_face_02.png
+2026-02-06 03:36:41,171 - INFO -     - char_001_face_03.png
+2026-02-06 03:36:41,171 - INFO -   ARABELLA PEMBERTON-CLARKE: MISSING IMAGES
+2026-02-06 03:36:41,171 - INFO -     - char_002_face_01.png
+2026-02-06 03:36:41,171 - INFO -     - char_002_face_02.png
+2026-02-06 03:36:41,171 - INFO -     - char_002_face_03.png
+2026-02-06 03:36:41,171 - INFO -   GIADA VALENTINI: MISSING IMAGES
+2026-02-06 03:36:41,171 - INFO -     - char_003_face_01.png
+2026-02-06 03:36:41,171 - INFO -     - char_003_face_02.png
+2026-02-06 03:36:41,171 - INFO -     - char_003_face_03.png
+2026-02-06 03:36:41,171 - INFO -   SASHA VOLKOV: MISSING IMAGES
+2026-02-06 03:36:41,172 - INFO -     - char_004_face_01.png
+2026-02-06 03:36:41,172 - INFO -     - char_004_face_02.png
+2026-02-06 03:36:41,172 - INFO -     - char_004_face_03.png
+2026-02-06 03:36:41,172 - INFO -   ZARA MITCHELL: MISSING IMAGES
+2026-02-06 03:36:41,172 - INFO -     - char_005_face_01.png
+2026-02-06 03:36:41,172 - INFO -     - char_005_face_02.png
+2026-02-06 03:36:41,172 - INFO -     - char_005_face_03.png
+2026-02-06 03:36:41,172 - INFO -   SAKURA TANAKA: MISSING IMAGES
+2026-02-06 03:36:41,172 - INFO -     - char_006_face_01.png
+2026-02-06 03:36:41,172 - INFO -     - char_006_face_02.png
+2026-02-06 03:36:41,172 - INFO -     - char_006_face_03.png
+2026-02-06 03:36:41,172 - INFO -   AMÉLIE ROUSSEAU: MISSING IMAGES
+2026-02-06 03:36:41,172 - INFO -     - char_007_face_01.png
+2026-02-06 03:36:41,172 - INFO -     - char_007_face_02.png
+2026-02-06 03:36:41,172 - INFO -     - char_007_face_03.png
+2026-02-06 03:36:41,172 - INFO -   DAKOTA ROSE: MISSING IMAGES
+2026-02-06 03:36:41,172 - INFO -     - char_008_face_01.png
+2026-02-06 03:36:41,172 - INFO -     - char_008_face_02.png
+2026-02-06 03:36:41,173 - INFO -     - char_008_face_03.png
+2026-02-06 03:36:41,173 - INFO -   VALENTINA SOUSA: MISSING IMAGES
+2026-02-06 03:36:41,173 - INFO -     - char_009_face_01.png
+2026-02-06 03:36:41,173 - INFO -     - char_009_face_02.png
+2026-02-06 03:36:41,173 - INFO -     - char_009_face_03.png
+2026-02-06 03:36:41,173 - INFO -   PRIYA SHARMA: MISSING IMAGES
+2026-02-06 03:36:41,173 - INFO -     - char_010_face_01.png
+2026-02-06 03:36:41,173 - INFO -     - char_010_face_02.png
+2026-02-06 03:36:41,173 - INFO -     - char_010_face_03.png
+2026-02-06 03:36:41,173 - INFO -   LUNA HART: MISSING IMAGES
+2026-02-06 03:36:41,173 - INFO -     - char_011_face_01.png
+2026-02-06 03:36:41,173 - INFO -     - char_011_face_02.png
+2026-02-06 03:36:41,173 - INFO -     - char_011_face_03.png
+2026-02-06 03:36:41,173 - INFO -   MEI LIN CHEN: MISSING IMAGES
+2026-02-06 03:36:41,173 - INFO -     - char_012_face_01.png
+2026-02-06 03:36:41,173 - INFO -     - char_012_face_02.png
+2026-02-06 03:36:41,173 - INFO -     - char_012_face_03.png
+2026-02-06 03:36:41,173 - INFO -   NATASHA VOLKOV: MISSING IMAGES
+2026-02-06 03:36:41,174 - INFO -     - char_013_face_01.png
+2026-02-06 03:36:41,174 - INFO -     - char_013_face_02.png
+2026-02-06 03:36:41,174 - INFO -     - char_013_face_03.png
+2026-02-06 03:36:41,174 - INFO -   CHLOE WILLIAMS: MISSING IMAGES
+2026-02-06 03:36:41,174 - INFO -     - char_014_face_01.png
+2026-02-06 03:36:41,174 - INFO -     - char_014_face_02.png
+2026-02-06 03:36:41,174 - INFO -     - char_014_face_03.png
+2026-02-06 03:36:41,174 - INFO -   SIENNA BROOKS: MISSING IMAGES
+2026-02-06 03:36:41,174 - INFO -     - char_015_face_01.png
+2026-02-06 03:36:41,174 - INFO -     - char_015_face_02.png
+2026-02-06 03:36:41,174 - INFO -     - char_015_face_03.png
+2026-02-06 03:36:41,174 - INFO -   JASMINE NGUYEN: MISSING IMAGES
+2026-02-06 03:36:41,174 - INFO -     - char_016_face_01.png
+2026-02-06 03:36:41,174 - INFO -     - char_016_face_02.png
+2026-02-06 03:36:41,174 - INFO -     - char_016_face_03.png
+2026-02-06 03:36:41,174 - INFO -   XIMENA MORALES: MISSING IMAGES
+2026-02-06 03:36:41,174 - INFO -     - char_017_face_01.png
+2026-02-06 03:36:41,174 - INFO -     - char_017_face_02.png
+2026-02-06 03:36:41,174 - INFO -     - char_017_face_03.png
+2026-02-06 03:36:41,174 - INFO -   SCARLETT MONROE: MISSING IMAGES
+2026-02-06 03:36:41,174 - INFO -     - char_018_face_01.png
+2026-02-06 03:36:41,174 - INFO -     - char_018_face_02.png
+2026-02-06 03:36:41,175 - INFO -     - char_018_face_03.png
+2026-02-06 03:36:41,175 - INFO -   EBONY JACKSON: MISSING IMAGES
+2026-02-06 03:36:41,175 - INFO -     - char_019_face_01.png
+2026-02-06 03:36:41,175 - INFO -     - char_019_face_02.png
+2026-02-06 03:36:41,175 - INFO -     - char_019_face_03.png
+2026-02-06 03:36:41,175 - INFO -   LENA KOZLOV: MISSING IMAGES
+2026-02-06 03:36:41,175 - INFO -     - char_020_face_01.png
+2026-02-06 03:36:41,175 - INFO -     - char_020_face_02.png
+2026-02-06 03:36:41,175 - INFO -     - char_020_face_03.png
+2026-02-06 03:36:41,175 - INFO -   YUKI NAKAMURA: MISSING IMAGES
+2026-02-06 03:36:41,175 - INFO -     - char_021_face_01.png
+2026-02-06 03:36:41,175 - INFO -     - char_021_face_02.png
+2026-02-06 03:36:41,175 - INFO -     - char_021_face_03.png
+2026-02-06 03:36:43,215 - ERROR - Cannot connect to ComfyUI: HTTPConnectionPool(host='127.0.0.1', port=8188): Max retries exceeded with url: /system_stats (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8188): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+2026-02-06 03:36:43,216 - ERROR - Make sure ComfyUI is running before starting generation
+2026-02-06 03:36:43,216 - INFO - 
+Dry run complete. Add missing images and run without --dry-run

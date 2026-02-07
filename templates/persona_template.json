@@ -1,0 +1,118 @@
+{
+  "character_id": "char_001",
+  "name": "Character Name",
+  "age": 25,
+  "ethnicity": "Mixed/European/Asian/Latina/etc",
+  "nationality": "Country",
+  
+  "physical_description": {
+    "height": "5'8\"",
+    "body_type": "Slim athletic with curves",
+    "skin_tone": "Medium olive with warm undertones",
+    "hair": {
+      "color": "Dark brown",
+      "length": "Long, past shoulders",
+      "texture": "Wavy",
+      "style_notes": "Often worn loose or in soft waves"
+    },
+    "eyes": {
+      "color": "Hazel green",
+      "shape": "Almond shaped",
+      "distinctive_features": "Expressive, can appear mysterious or playful"
+    },
+    "face_shape": "Oval with high cheekbones",
+    "distinctive_features": "Small beauty mark above left lip, dimples when smiling",
+    "build": "Athletic but feminine, defined waist"
+  },
+  
+  "style_persona": {
+    "fashion_sense": "Mix of high fashion and street style",
+    "color_palette": "Earthy tones, blacks, whites, occasional bold colors",
+    "signature_looks": [
+      "Oversized blazers with minimal underneath",
+      "Bodycon dresses for evening",
+      "Vintage band tees with designer jeans",
+      "Elegant lingerie as outerwear"
+    ],
+    "aesthetic": "Modern sophistication with edge"
+  },
+  
+  "personality_traits": {
+    "demeanor": "Confident, mysterious, approachable",
+    "energy": "Calm but magnetic presence",
+    "expression_range": ["sultry", "playful", "intense", "vulnerable", "powerful"],
+    "signature_expressions": {
+      "flirty": "Slight smirk with direct eye contact",
+      "mysterious": "Gaze slightly away, lips parted",
+      "powerful": "Direct stare, chin slightly raised"
+    }
+  },
+  
+  "content_preferences": {
+    "sfw_focus": ["fashion", "lifestyle", "travel", "fitness"],
+    "suggestive_focus": ["boudoir", "glamour", "beach", "evening wear"],
+    "spicy_focus": ["intimate", "lingerie", "artistic nude", "provocative"],
+    "nsfw_focus": ["explicit", "adult content", "artistic adult"]
+  },
+  
+  "locations": [
+    "Luxury hotel suite",
+    "Modern minimalist apartment",
+    "Tropical beach",
+    "Urban rooftop",
+    "Vintage loft",
+    "High-end bathroom",
+    "Garden terrace",
+    "Studio space"
+  ],
+  
+  "wardrobe": [
+    "Black silk slip dress",
+    "White oversized button-down shirt",
+    "High-waisted tailored trousers",
+    "Lace bodysuit",
+    "Designer lingerie set",
+    "Vintage leather jacket",
+    "Minimalist swimsuit",
+    "Flowing maxi dress"
+  ],
+  
+  "reference_images": {
+    "face_01": "reference_face_01.png",
+    "face_02": "reference_face_02.png", 
+    "face_03": "reference_face_03.png",
+    "full_body_01": "reference_full_01.png",
+    "full_body_02": "reference_full_02.png"
+  },
+  
+  "generation_notes": {
+    "consistency_priorities": [
+      "Maintain exact facial features",
+      "Keep skin texture realistic",
+      "Preserve body proportions",
+      "Maintain hair color and style"
+    ],
+    "quality_requirements": [
+      "Photorealistic skin texture",
+      "Natural lighting",
+      "Professional composition",
+      "No artificial plastic look"
+    ],
+    "avoid_list": [
+      "Generic AI smooth skin",
+      "Distorted facial features",
+      "Inconsistent eye color",
+      "Unnatural body proportions"
+    ]
+  },
+  
+  "base_prompts": {
+    "core_description": "Photorealistic portrait of [NAME], [AGE]-year-old [ETHNICITY] woman with [HAIR_COLOR] [HAIR_STYLE] hair, [EYE_COLOR] [EYE_SHAPE] eyes, [SKIN_TONE] skin, [BODY_TYPE] build, [DISTINCTIVE_FEATURES]",
+    "style_modifiers": "professional photography, 8k resolution, natural lighting, realistic skin texture",
+    "quality_boosters": "shot on Sony A7R IV, 85mm f/1.8 lens, shallow depth of field, film grain"
+  },
+  
+  "tags": ["model", "influencer", "fashion", "lifestyle"],
+  "created_date": "2025-01-01",
+  "version": "1.0"
+}

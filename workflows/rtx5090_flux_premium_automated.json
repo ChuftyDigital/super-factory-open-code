@@ -1,0 +1,398 @@
+{
+  "last_node_id": 45,
+  "last_link_id": 70,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "Note",
+      "pos": [50, 50],
+      "size": [1000, 380],
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": ["RTX 5090 FLUX REFERENCE GENERATOR - PREMIUM\n\nOPTIMIZED FOR BLACKWELL ARCHITECTURE (sm_120)\n\nSETUP:\n1. Run: bash scripts/setup_rtx5090_runpod.sh\n2. Download FLUX FP8 model (17GB)\n3. Start ComfyUI: ./start_rtx5090.sh\n\nRTX 5090 SPECIFIC SETTINGS:\n• FP8 Native Support: ENABLED (2x faster)\n• SageAttention: Disabled initially (may have issues)\n• xformers: Disabled (causes errors on 5090)\n• Triton: Updated for Blackwell\n• Batch Size: 1-2 recommended for 1024x1024\n\nUSAGE:\n- Set 'Character Selector' to character number (1-21)\n- Click Queue Prompt\n- Workflow loads premium prompts from:\n  * input/prompts_premium_front.txt\n  * input/prompts_premium_angle.txt\n  * input/prompts_premium_natural.txt\n- Generates 3 photorealistic reference images\n- Saves with correct naming: char_XXX_face_01/02/03.png\n\nPERFORMANCE (RTX 5090 32GB):\n• Generation Time: ~15-20 sec per image (FP8)\n• Batch Time: ~45-60 sec for 3 images\n• Total Time: ~15-20 min for all 63 images\n• VRAM Usage: ~20-24GB with FP8\n\nModel: FLUX.1 Dev FP8 | Steps: 20 | Optimized for Blackwell"],
+      "title": "Instructions - RTX 5090 OPTIMIZED"
+    },
+    {
+      "id": 30,
+      "type": "WAS_Text_Load_From_File",
+      "pos": [50, 450],
+      "size": [450, 180],
+      "inputs": [],
+      "outputs": [{"name": "TEXT", "type": "TEXT", "links": [40]}],
+      "widgets_values": ["input/prompts_premium_front.txt", "true"],
+      "title": "Load PREMIUM Prompt 1 (Front)"
+    },
+    {
+      "id": 31,
+      "type": "WAS_Text_Load_From_File",
+      "pos": [50, 670],
+      "size": [450, 180],
+      "inputs": [],
+      "outputs": [{"name": "TEXT", "type": "TEXT", "links": [41]}],
+      "widgets_values": ["input/prompts_premium_angle.txt", "true"],
+      "title": "Load PREMIUM Prompt 2 (Angle)"
+    },
+    {
+      "id": 32,
+      "type": "WAS_Text_Load_From_File",
+      "pos": [50, 890],
+      "size": [450, 180],
+      "inputs": [],
+      "outputs": [{"name": "TEXT", "type": "TEXT", "links": [42]}],
+      "widgets_values": ["input/prompts_premium_natural.txt", "true"],
+      "title": "Load PREMIUM Prompt 3 (Natural)"
+    },
+    {
+      "id": 33,
+      "type": "WAS_Number_Counter",
+      "pos": [50, 1110],
+      "size": [320, 120],
+      "inputs": [],
+      "outputs": [{"name": "NUMBER", "type": "NUMBER", "links": [43, 44, 45]}],
+      "widgets_values": [1, 21, 1, 1],
+      "title": "Character Selector (1-21)"
+    },
+    {
+      "id": 34,
+      "type": "WAS_Text_Parse_Tokens",
+      "pos": [550, 450],
+      "size": [350, 100],
+      "inputs": [{"name": "TEXT", "type": "TEXT", "link": 40}],
+      "outputs": [{"name": "TEXT", "type": "TEXT", "links": [46]}],
+      "widgets_values": [],
+      "title": "Parse Prompt 1"
+    },
+    {
+      "id": 35,
+      "type": "WAS_Text_Parse_Tokens",
+      "pos": [550, 670],
+      "size": [350, 100],
+      "inputs": [{"name": "TEXT", "type": "TEXT", "link": 41}],
+      "outputs": [{"name": "TEXT", "type": "TEXT", "links": [47]}],
+      "widgets_values": [],
+      "title": "Parse Prompt 2"
+    },
+    {
+      "id": 36,
+      "type": "WAS_Text_Parse_Tokens",
+      "pos": [550, 890],
+      "size": [350, 100],
+      "inputs": [{"name": "TEXT", "type": "TEXT", "link": 42}],
+      "outputs": [{"name": "TEXT", "type": "TEXT", "links": [48]}],
+      "widgets_values": [],
+      "title": "Parse Prompt 3"
+    },
+    {
+      "id": 2,
+      "type": "CLIPTextEncode",
+      "pos": [950, 450],
+      "size": [400, 150],
+      "inputs": [
+        {"name": "clip", "type": "CLIP", "link": 1},
+        {"name": "TEXT", "type": "TEXT", "link": 46}
+      ],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [2]}],
+      "widgets_values": [""],
+      "title": "Encode PREMIUM Prompt 1"
+    },
+    {
+      "id": 3,
+      "type": "CLIPTextEncode",
+      "pos": [950, 670],
+      "size": [400, 150],
+      "inputs": [
+        {"name": "clip", "type": "CLIP", "link": 1},
+        {"name": "TEXT", "type": "TEXT", "link": 47}
+      ],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [3]}],
+      "widgets_values": [""],
+      "title": "Encode PREMIUM Prompt 2"
+    },
+    {
+      "id": 4,
+      "type": "CLIPTextEncode",
+      "pos": [950, 890],
+      "size": [400, 150],
+      "inputs": [
+        {"name": "clip", "type": "CLIP", "link": 1},
+        {"name": "TEXT", "type": "TEXT", "link": 48}
+      ],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [4]}],
+      "widgets_values": [""],
+      "title": "Encode PREMIUM Prompt 3"
+    },
+    {
+      "id": 37,
+      "type": "WAS_Text_Concatenate",
+      "pos": [50, 1280],
+      "size": [400, 100],
+      "inputs": [
+        {"name": "TEXT_A", "type": "TEXT", "link": 43},
+        {"name": "TEXT_B", "type": "TEXT", "link": null}
+      ],
+      "outputs": [{"name": "TEXT", "type": "TEXT", "links": [49, 50, 51]}],
+      "widgets_values": ["char_", ""],
+      "title": "Build Filename Prefix"
+    },
+    {
+      "id": 41,
+      "type": "Note",
+      "pos": [1400, 50],
+      "size": [400, 200],
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": ["RTX 5090 MODEL LOADER\n\nModel: FLUX.1 Dev FP8\nFile: flux1-dev-fp8.safetensors\n\nSettings:\n• Native FP8 Support (2x faster)\n• 32GB VRAM optimized\n• Blackwell architecture\n\nPlace model in:\nComfyUI/models/checkpoints/"],
+      "title": "Model Info"
+    },
+    {
+      "id": 5,
+      "type": "CheckpointLoaderSimple",
+      "pos": [1400, 100],
+      "size": [320, 100],
+      "inputs": [],
+      "outputs": [
+        {"name": "MODEL", "type": "MODEL", "links": [5, 6, 7]},
+        {"name": "CLIP", "type": "CLIP", "links": [1]},
+        {"name": "VAE", "type": "VAE", "links": [8, 9, 10]}
+      ],
+      "widgets_values": ["flux1-dev-fp8.safetensors"],
+      "title": "Load FLUX.1 Dev FP8"
+    },
+    {
+      "id": 7,
+      "type": "EmptyLatentImage",
+      "pos": [1400, 450],
+      "size": [320, 110],
+      "inputs": [],
+      "outputs": [
+        {"name": "LATENT", "type": "LATENT", "links": [14]},
+        {"name": "LATENT", "type": "LATENT", "links": [15]},
+        {"name": "LATENT", "type": "LATENT", "links": [16]}
+      ],
+      "widgets_values": [1024, 1024, 1],
+      "title": "Empty Latent (1024x1024)"
+    },
+    {
+      "id": 8,
+      "type": "KSampler",
+      "pos": [1400, 450],
+      "size": [320, 470],
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 5},
+        {"name": "positive", "type": "CONDITIONING", "link": 2},
+        {"name": "negative", "type": "CONDITIONING", "link": 11},
+        {"name": "latent_image", "type": "LATENT", "link": 14}
+      ],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [17]}],
+      "widgets_values": [11111, "randomize", 20, 1.0, "euler", "simple", 1.0, 1024, 1024],
+      "title": "Generate Image 1 (20 steps)"
+    },
+    {
+      "id": 9,
+      "type": "KSampler",
+      "pos": [1400, 670],
+      "size": [320, 470],
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 6},
+        {"name": "positive", "type": "CONDITIONING", "link": 3},
+        {"name": "negative", "type": "CONDITIONING", "link": 12},
+        {"name": "latent_image", "type": "LATENT", "link": 15}
+      ],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [18]}],
+      "widgets_values": [22222, "randomize", 20, 1.0, "euler", "simple", 1.0, 1024, 1024],
+      "title": "Generate Image 2 (20 steps)"
+    },
+    {
+      "id": 10,
+      "type": "KSampler",
+      "pos": [1400, 890],
+      "size": [320, 470],
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 7},
+        {"name": "positive", "type": "CONDITIONING", "link": 4},
+        {"name": "negative", "type": "CONDITIONING", "link": 13},
+        {"name": "latent_image", "type": "LATENT", "link": 16}
+      ],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [19]}],
+      "widgets_values": [33333, "randomize", 20, 1.0, "euler", "simple", 1.0, 1024, 1024],
+      "title": "Generate Image 3 (20 steps)"
+    },
+    {
+      "id": 20,
+      "type": "CLIPTextEncode",
+      "pos": [1400, 250],
+      "size": [320, 100],
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 1}],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [11, 12, 13]}],
+      "widgets_values": [""],
+      "title": "Empty Negative (FLUX)"
+    },
+    {
+      "id": 11,
+      "type": "VAEDecode",
+      "pos": [1800, 450],
+      "size": [210, 50],
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 17},
+        {"name": "vae", "type": "VAE", "link": 8}
+      ],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [20]}],
+      "title": "Decode 1 (FP8 Optimized)"
+    },
+    {
+      "id": 12,
+      "type": "VAEDecode",
+      "pos": [1800, 670],
+      "size": [210, 50],
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 18},
+        {"name": "vae", "type": "VAE", "link": 9}
+      ],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [21]}],
+      "title": "Decode 2 (FP8 Optimized)"
+    },
+    {
+      "id": 13,
+      "type": "VAEDecode",
+      "pos": [1800, 890],
+      "size": [210, 50],
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 19},
+        {"name": "vae", "type": "VAE", "link": 10}
+      ],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [22]}],
+      "title": "Decode 3 (FP8 Optimized)"
+    },
+    {
+      "id": 38,
+      "type": "WAS_Text_Concatenate",
+      "pos": [500, 1280],
+      "size": [400, 100],
+      "inputs": [
+        {"name": "TEXT_A", "type": "TEXT", "link": 49},
+        {"name": "TEXT_B", "type": "TEXT", "link": null}
+      ],
+      "outputs": [{"name": "TEXT", "type": "TEXT", "links": [52]}],
+      "widgets_values": ["", "_face_01"],
+      "title": "Filename 01"
+    },
+    {
+      "id": 39,
+      "type": "WAS_Text_Concatenate",
+      "pos": [500, 1400],
+      "size": [400, 100],
+      "inputs": [
+        {"name": "TEXT_A", "type": "TEXT", "link": 50},
+        {"name": "TEXT_B", "type": "TEXT", "link": null}
+      ],
+      "outputs": [{"name": "TEXT", "type": "TEXT", "links": [53]}],
+      "widgets_values": ["", "_face_02"],
+      "title": "Filename 02"
+    },
+    {
+      "id": 40,
+      "type": "WAS_Text_Concatenate",
+      "pos": [500, 1520],
+      "size": [400, 100],
+      "inputs": [
+        {"name": "TEXT_A", "type": "TEXT", "link": 51},
+        {"name": "TEXT_B", "type": "TEXT", "link": null}
+      ],
+      "outputs": [{"name": "TEXT", "type": "TEXT", "links": [54]}],
+      "widgets_values": ["", "_face_03"],
+      "title": "Filename 03"
+    },
+    {
+      "id": 42,
+      "type": "Note",
+      "pos": [2050, 450],
+      "size": [350, 200],
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": ["RTX 5090 SAVE SETTINGS\n\nFormat: char_XXX_face_01.png\n\nOptimized for:\n• Fast saving\n• Minimal VRAM overhead\n• Blackwell architecture\n\nImages saved to:\nComfyUI/output/\n\nMove to:\ninput/reference_images/"],
+      "title": "Save Info"
+    },
+    {
+      "id": 14,
+      "type": "SaveImage",
+      "pos": [2050, 450],
+      "size": [320, 280],
+      "inputs": [
+        {"name": "images", "type": "IMAGE", "link": 20},
+        {"name": "filename_prefix", "type": "STRING", "link": 52}
+      ],
+      "outputs": [],
+      "widgets_values": [""],
+      "title": "Save Premium Image 1"
+    },
+    {
+      "id": 15,
+      "type": "SaveImage",
+      "pos": [2050, 670],
+      "size": [320, 280],
+      "inputs": [
+        {"name": "images", "type": "IMAGE", "link": 21},
+        {"name": "filename_prefix", "type": "STRING", "link": 53}
+      ],
+      "outputs": [],
+      "widgets_values": [""],
+      "title": "Save Premium Image 2"
+    },
+    {
+      "id": 16,
+      "type": "SaveImage",
+      "pos": [2050, 890],
+      "size": [320, 280],
+      "inputs": [
+        {"name": "images", "type": "IMAGE", "link": 22},
+        {"name": "filename_prefix", "type": "STRING", "link": 54}
+      ],
+      "outputs": [],
+      "widgets_values": [""],
+      "title": "Save Premium Image 3"
+    }
+  ],
+  "links": [
+    [1, 5, 1, 2, 0, "CLIP"],
+    [2, 2, 0, 8, 1, "CONDITIONING"],
+    [3, 3, 0, 9, 1, "CONDITIONING"],
+    [4, 4, 0, 10, 1, "CONDITIONING"],
+    [5, 5, 0, 8, 0, "MODEL"],
+    [6, 5, 0, 9, 0, "MODEL"],
+    [7, 5, 0, 10, 0, "MODEL"],
+    [8, 5, 2, 11, 1, "VAE"],
+    [9, 5, 2, 12, 1, "VAE"],
+    [10, 5, 2, 13, 1, "VAE"],
+    [11, 20, 0, 8, 2, "CONDITIONING"],
+    [12, 20, 0, 9, 2, "CONDITIONING"],
+    [13, 20, 0, 10, 2, "CONDITIONING"],
+    [14, 7, 0, 8, 3, "LATENT"],
+    [15, 7, 0, 9, 3, "LATENT"],
+    [16, 7, 0, 10, 3, "LATENT"],
+    [17, 8, 0, 11, 0, "LATENT"],
+    [18, 9, 0, 12, 0, "LATENT"],
+    [19, 10, 0, 13, 0, "LATENT"],
+    [20, 11, 0, 14, 0, "IMAGE"],
+    [21, 12, 0, 15, 0, "IMAGE"],
+    [22, 13, 0, 16, 0, "IMAGE"],
+    [40, 30, 0, 34, 0, "TEXT"],
+    [41, 31, 0, 35, 0, "TEXT"],
+    [42, 32, 0, 36, 0, "TEXT"],
+    [43, 33, 0, 37, 0, "NUMBER"],
+    [44, 33, 0, 37, 0, "NUMBER"],
+    [45, 33, 0, 37, 0, "NUMBER"],
+    [46, 34, 0, 2, 1, "TEXT"],
+    [47, 35, 0, 3, 1, "TEXT"],
+    [48, 36, 0, 4, 1, "TEXT"],
+    [49, 37, 0, 38, 0, "TEXT"],
+    [50, 37, 0, 39, 0, "TEXT"],
+    [51, 37, 0, 40, 0, "TEXT"],
+    [52, 38, 0, 14, 1, "STRING"],
+    [53, 39, 0, 15, 1, "STRING"],
+    [54, 40, 0, 16, 1, "STRING"]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

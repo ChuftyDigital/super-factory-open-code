@@ -1,0 +1,1160 @@
+ CONVERSATION SUMMARY FOR NEW SESSION
+✅ WHAT WE BUILT:
+Complete AI Model Character Generation System for generating 16,800 photorealistic images across 21 characters and 4 content lanes (SFW, Suggestive, Spicy, NSFW).
+
+📁 PROJECT STRUCTURE:
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation)
+│   ├── master_batch_generator.py (all 21 characters automation)
+│   ├── convert_personas.py
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation)
+│   ├── master_batch_generator.py (all 21 characters automation)
+│   ├── convert_personas.py (text to JSON converter - WORKS)
+│   ├── organize_reference_images.py (verification tool - WORKS)
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation)
+│   ├── master_batch_generator.py (all 21 characters automation)
+│   ├── convert_personas.py (text to JSON converter - WORKS)
+│   ├── organize_reference_images.py (verification tool - WORKS)
+│   ├── download_models.py (model downloader - WORKS)
+│   ├── install_everything.py (full installer - WORKS)
+│   ├── generate_references_zimage.py (API automation - 400 errors)
+│   ├── generate_refs_simple.py (simpler API - 400 errors)
+│   ├── auto_generate_references.py (HTTPS API
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation)
+│   ├── master_batch_generator.py (all 21 characters automation)
+│   ├── convert_personas.py (text to JSON converter - WORKS)
+│   ├── organize_reference_images.py (verification tool - WORKS)
+│   ├── download_models.py (model downloader - WORKS)
+│   ├── install_everything.py (full installer - WORKS)
+│   ├── generate_references_zimage.py (API automation - 400 errors)
+│   ├── generate_refs_simple.py (simpler API - 400 errors)
+│   ├── auto_generate_references.py (HTTPS API - 400 errors)
+│   └── generate_prompts_manual.py (creates prompt text files - WORKS)
+├── templates/
+│   ├── sfw_templates.json
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation)
+│   ├── master_batch_generator.py (all 21 characters automation)
+│   ├── convert_personas.py (text to JSON converter - WORKS)
+│   ├── organize_reference_images.py (verification tool - WORKS)
+│   ├── download_models.py (model downloader - WORKS)
+│   ├── install_everything.py (full installer - WORKS)
+│   ├── generate_references_zimage.py (API automation - 400 errors)
+│   ├── generate_refs_simple.py (simpler API - 400 errors)
+│   ├── auto_generate_references.py (HTTPS API - 400 errors)
+│   └── generate_prompts_manual.py (creates prompt text files - WORKS)
+├── templates/
+│   ├── sfw_templates.json (Z-Image style prompts)
+│   ├── suggestive_templates.json
+│   ├── spicy_templates.json
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation)
+│   ├── master_batch_generator.py (all 21 characters automation)
+│   ├── convert_personas.py (text to JSON converter - WORKS)
+│   ├── organize_reference_images.py (verification tool - WORKS)
+│   ├── download_models.py (model downloader - WORKS)
+│   ├── install_everything.py (full installer - WORKS)
+│   ├── generate_references_zimage.py (API automation - 400 errors)
+│   ├── generate_refs_simple.py (simpler API - 400 errors)
+│   ├── auto_generate_references.py (HTTPS API - 400 errors)
+│   └── generate_prompts_manual.py (creates prompt text files - WORKS)
+├── templates/
+│   ├── sfw_templates.json (Z-Image style prompts)
+│   ├── suggestive_templates.json
+│   ├── spicy_templates.json
+│   ├── nsfw_templates.json (explicit content)
+│   └── persona_template.json
+├── input/
+│   ├── personas/ (21 JSON files - char_001 to char_021 - ALL CREATED)
+│   └── reference_images/ (
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation)
+│   ├── master_batch_generator.py (all 21 characters automation)
+│   ├── convert_personas.py (text to JSON converter - WORKS)
+│   ├── organize_reference_images.py (verification tool - WORKS)
+│   ├── download_models.py (model downloader - WORKS)
+│   ├── install_everything.py (full installer - WORKS)
+│   ├── generate_references_zimage.py (API automation - 400 errors)
+│   ├── generate_refs_simple.py (simpler API - 400 errors)
+│   ├── auto_generate_references.py (HTTPS API - 400 errors)
+│   └── generate_prompts_manual.py (creates prompt text files - WORKS)
+├── templates/
+│   ├── sfw_templates.json (Z-Image style prompts)
+│   ├── suggestive_templates.json
+│   ├── spicy_templates.json
+│   ├── nsfw_templates.json (explicit content)
+│   └── persona_template.json
+├── input/
+│   ├── personas/ (21 JSON files - char_001 to char_021 - ALL CREATED)
+│   └── reference_images/ (EMPTY - needs 63 images)
+├── generated_prompts/ (
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation)
+│   ├── master_batch_generator.py (all 21 characters automation)
+│   ├── convert_personas.py (text to JSON converter - WORKS)
+│   ├── organize_reference_images.py (verification tool - WORKS)
+│   ├── download_models.py (model downloader - WORKS)
+│   ├── install_everything.py (full installer - WORKS)
+│   ├── generate_references_zimage.py (API automation - 400 errors)
+│   ├── generate_refs_simple.py (simpler API - 400 errors)
+│   ├── auto_generate_references.py (HTTPS API - 400 errors)
+│   └── generate_prompts_manual.py (creates prompt text files - WORKS)
+├── templates/
+│   ├── sfw_templates.json (Z-Image style prompts)
+│   ├── suggestive_templates.json
+│   ├── spicy_templates.json
+│   ├── nsfw_templates.json (explicit content)
+│   └── persona_template.json
+├── input/
+│   ├── personas/ (21 JSON files - char_001 to char_021 - ALL CREATED)
+│   └── reference_images/ (EMPTY - needs 63 images)
+├── generated_prompts/ (63 prompt files created - READY TO USE)
+│  
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation)
+│   ├── master_batch_generator.py (all 21 characters automation)
+│   ├── convert_personas.py (text to JSON converter - WORKS)
+│   ├── organize_reference_images.py (verification tool - WORKS)
+│   ├── download_models.py (model downloader - WORKS)
+│   ├── install_everything.py (full installer - WORKS)
+│   ├── generate_references_zimage.py (API automation - 400 errors)
+│   ├── generate_refs_simple.py (simpler API - 400 errors)
+│   ├── auto_generate_references.py (HTTPS API - 400 errors)
+│   └── generate_prompts_manual.py (creates prompt text files - WORKS)
+├── templates/
+│   ├── sfw_templates.json (Z-Image style prompts)
+│   ├── suggestive_templates.json
+│   ├── spicy_templates.json
+│   ├── nsfw_templates.json (explicit content)
+│   └── persona_template.json
+├── input/
+│   ├── personas/ (21 JSON files - char_001 to char_021 - ALL CREATED)
+│   └── reference_images/ (EMPTY - needs 63 images)
+├── generated_prompts/ (63 prompt files created - READY TO USE)
+│   └── char_001_ISABELLA_REYES_prompts.txt (etc for all 21)
+└── docs/
+    ├── README.md
+    ├── INSTALLATION.md
+    ├── MODELS.md
+    ├── US
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation)
+│   ├── master_batch_generator.py (all 21 characters automation)
+│   ├── convert_personas.py (text to JSON converter - WORKS)
+│   ├── organize_reference_images.py (verification tool - WORKS)
+│   ├── download_models.py (model downloader - WORKS)
+│   ├── install_everything.py (full installer - WORKS)
+│   ├── generate_references_zimage.py (API automation - 400 errors)
+│   ├── generate_refs_simple.py (simpler API - 400 errors)
+│   ├── auto_generate_references.py (HTTPS API - 400 errors)
+│   └── generate_prompts_manual.py (creates prompt text files - WORKS)
+├── templates/
+│   ├── sfw_templates.json (Z-Image style prompts)
+│   ├── suggestive_templates.json
+│   ├── spicy_templates.json
+│   ├── nsfw_templates.json (explicit content)
+│   └── persona_template.json
+├── input/
+│   ├── personas/ (21 JSON files - char_001 to char_021 - ALL CREATED)
+│   └── reference_images/ (EMPTY - needs 63 images)
+├── generated_prompts/ (63 prompt files created - READY TO USE)
+│   └── char_001_ISABELLA_REYES_prompts.txt (etc for all 21)
+└── docs/
+    ├── README.md
+    ├── INSTALLATION.md
+    ├── MODELS.md
+    ├── USAGE.md
+    ├── Z_IMAGE_PROMPTING_GUIDE.md
+    ├── REFERENCE_IMAGES_GUIDE.md
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation)
+│   ├── master_batch_generator.py (all 21 characters automation)
+│   ├── convert_personas.py (text to JSON converter - WORKS)
+│   ├── organize_reference_images.py (verification tool - WORKS)
+│   ├── download_models.py (model downloader - WORKS)
+│   ├── install_everything.py (full installer - WORKS)
+│   ├── generate_references_zimage.py (API automation - 400 errors)
+│   ├── generate_refs_simple.py (simpler API - 400 errors)
+│   ├── auto_generate_references.py (HTTPS API - 400 errors)
+│   └── generate_prompts_manual.py (creates prompt text files - WORKS)
+├── templates/
+│   ├── sfw_templates.json (Z-Image style prompts)
+│   ├── suggestive_templates.json
+│   ├── spicy_templates.json
+│   ├── nsfw_templates.json (explicit content)
+│   └── persona_template.json
+├── input/
+│   ├── personas/ (21 JSON files - char_001 to char_021 - ALL CREATED)
+│   └── reference_images/ (EMPTY - needs 63 images)
+├── generated_prompts/ (63 prompt files created - READY TO USE)
+│   └── char_001_ISABELLA_REYES_prompts.txt (etc for all 21)
+└── docs/
+    ├── README.md
+    ├── INSTALLATION.md
+    ├── MODELS.md
+    ├── USAGE.md
+    ├── Z_IMAGE_PROMPTING_GUIDE.md
+    ├── REFERENCE_IMAGES_GUIDE.md
+    └── FLUX_REFERENCE_GUIDE.md
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation)
+│   ├── master_batch_generator.py (all 21 characters automation)
+│   ├── convert_personas.py (text to JSON converter - WORKS)
+│   ├── organize_reference_images.py (verification tool - WORKS)
+│   ├── download_models.py (model downloader - WORKS)
+│   ├── install_everything.py (full installer - WORKS)
+│   ├── generate_references_zimage.py (API automation - 400 errors)
+│   ├── generate_refs_simple.py (simpler API - 400 errors)
+│   ├── auto_generate_references.py (HTTPS API - 400 errors)
+│   └── generate_prompts_manual.py (creates prompt text files - WORKS)
+├── templates/
+│   ├── sfw_templates.json (Z-Image style prompts)
+│   ├── suggestive_templates.json
+│   ├── spicy_templates.json
+│   ├── nsfw_templates.json (explicit content)
+│   └── persona_template.json
+├── input/
+│   ├── personas/ (21 JSON files - char_001 to char_021 - ALL CREATED)
+│   └── reference_images/ (EMPTY - needs 63 images)
+├── generated_prompts/ (63 prompt files created - READY TO USE)
+│   └── char_001_ISABELLA_REYES_prompts.txt (etc for all 21)
+└── docs/
+    ├── README.md
+    ├── INSTALLATION.md
+    ├── MODELS.md
+    ├── USAGE.md
+    ├── Z_IMAGE_PROMPTING_GUIDE.md
+    ├── REFERENCE_IMAGES_GUIDE.md
+    └── FLUX_REFERENCE_GUIDE.md
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation)
+│   ├── master_batch_generator.py (all 21 characters automation)
+│   ├── convert_personas.py (text to JSON converter - WORKS)
+│   ├── organize_reference_images.py (verification tool - WORKS)
+│   ├── download_models.py (model downloader - WORKS)
+│   ├── install_everything.py (full installer - WORKS)
+│   ├── generate_references_zimage.py (API automation - 400 errors)
+│   ├── generate_refs_simple.py (simpler API - 400 errors)
+│   ├── auto_generate_references.py (HTTPS API - 400 errors)
+│   └── generate_prompts_manual.py (creates prompt text files - WORKS)
+├── templates/
+│   ├── sfw_templates.json (Z-Image style prompts)
+│   ├── suggestive_templates.json
+│   ├── spicy_templates.json
+│   ├── nsfw_templates.json (explicit content)
+│   └── persona_template.json
+├── input/
+│   ├── personas/ (21 JSON files - char_001 to char_021 - ALL CREATED)
+│   └── reference_images/ (EMPTY - needs 63 images)
+├── generated_prompts/ (63 prompt files created - READY TO USE)
+│   └── char_001_ISABELLA_REYES_prompts.txt (etc for all 21)
+└── docs/
+    ├── README.md
+    ├── INSTALLATION.md
+    ├── MODELS.md
+    ├── USAGE.md
+    ├── Z_IMAGE_PROMPTING_GUIDE.md
+    ├── REFERENCE_IMAGES_GUIDE.md
+    └── FLUX_REFERENCE_GUIDE.md
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation)
+│   ├── master_batch_generator.py (all 21 characters automation)
+│   ├── convert_personas.py (text to JSON converter - WORKS)
+│   ├── organize_reference_images.py (verification tool - WORKS)
+│   ├── download_models.py (model downloader - WORKS)
+│   ├── install_everything.py (full installer - WORKS)
+│   ├── generate_references_zimage.py (API automation - 400 errors)
+│   ├── generate_refs_simple.py (simpler API - 400 errors)
+│   ├── auto_generate_references.py (HTTPS API - 400 errors)
+│   └── generate_prompts_manual.py (creates prompt text files - WORKS)
+├── templates/
+│   ├── sfw_templates.json (Z-Image style prompts)
+│   ├── suggestive_templates.json
+│   ├── spicy_templates.json
+│   ├── nsfw_templates.json (explicit content)
+│   └── persona_template.json
+├── input/
+│   ├── personas/ (21 JSON files - char_001 to char_021 - ALL CREATED)
+│   └── reference_images/ (EMPTY - needs 63 images)
+├── generated_prompts/ (63 prompt files created - READY TO USE)
+│   └── char_001_ISABELLA_REYES_prompts.txt (etc for all 21)
+└── docs/
+    ├── README.md
+    ├── INSTALLATION.md
+    ├── MODELS.md
+    ├── USAGE.md
+    ├── Z_IMAGE_PROMPTING_GUIDE.md
+    ├── REFERENCE_IMAGES_GUIDE.md
+    └── FLUX_REFERENCE_GUIDE.md
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation)
+│   ├── master_batch_generator.py (all 21 characters automation)
+│   ├── convert_personas.py (text to JSON converter - WORKS)
+│   ├── organize_reference_images.py (verification tool - WORKS)
+│   ├── download_models.py (model downloader - WORKS)
+│   ├── install_everything.py (full installer - WORKS)
+│   ├── generate_references_zimage.py (API automation - 400 errors)
+│   ├── generate_refs_simple.py (simpler API - 400 errors)
+│   ├── auto_generate_references.py (HTTPS API - 400 errors)
+│   └── generate_prompts_manual.py (creates prompt text files - WORKS)
+├── templates/
+│   ├── sfw_templates.json (Z-Image style prompts)
+│   ├── suggestive_templates.json
+│   ├── spicy_templates.json
+│   ├── nsfw_templates.json (explicit content)
+│   └── persona_template.json
+├── input/
+│   ├── personas/ (21 JSON files - char_001 to char_021 - ALL CREATED)
+│   └── reference_images/ (EMPTY - needs 63 images)
+├── generated_prompts/ (63 prompt files created - READY TO USE)
+│   └── char_001_ISABELLA_REYES_prompts.txt (etc for all 21)
+└── docs/
+    ├── README.md
+    ├── INSTALLATION.md
+    ├── MODELS.md
+    ├── USAGE.md
+    ├── Z_IMAGE_PROMPTING_GUIDE.md
+    ├── REFERENCE_IMAGES_GUIDE.md
+    └── FLUX_REFERENCE_GUIDE.md
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation)
+│   ├── master_batch_generator.py (all 21 characters automation)
+│   ├── convert_personas.py (text to JSON converter - WORKS)
+│   ├── organize_reference_images.py (verification tool - WORKS)
+│   ├── download_models.py (model downloader - WORKS)
+│   ├── install_everything.py (full installer - WORKS)
+│   ├── generate_references_zimage.py (API automation - 400 errors)
+│   ├── generate_refs_simple.py (simpler API - 400 errors)
+│   ├── auto_generate_references.py (HTTPS API - 400 errors)
+│   └── generate_prompts_manual.py (creates prompt text files - WORKS)
+├── templates/
+│   ├── sfw_templates.json (Z-Image style prompts)
+│   ├── suggestive_templates.json
+│   ├── spicy_templates.json
+│   ├── nsfw_templates.json (explicit content)
+│   └── persona_template.json
+├── input/
+│   ├── personas/ (21 JSON files - char_001 to char_021 - ALL CREATED)
+│   └── reference_images/ (EMPTY - needs 63 images)
+├── generated_prompts/ (63 prompt files created - READY TO USE)
+│   └── char_001_ISABELLA_REYES_prompts.txt (etc for all 21)
+└── docs/
+    ├── README.md
+    ├── INSTALLATION.md
+    ├── MODELS.md
+    ├── USAGE.md
+    ├── Z_IMAGE_PROMPTING_GUIDE.md
+    ├── REFERENCE_IMAGES_GUIDE.md
+    └── FLUX_REFERENCE_GUIDE.md
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation)
+│   ├── master_batch_generator.py (all 21 characters automation)
+│   ├── convert_personas.py (text to JSON converter - WORKS)
+│   ├── organize_reference_images.py (verification tool - WORKS)
+│   ├── download_models.py (model downloader - WORKS)
+│   ├── install_everything.py (full installer - WORKS)
+│   ├── generate_references_zimage.py (API automation - 400 errors)
+│   ├── generate_refs_simple.py (simpler API - 400 errors)
+│   ├── auto_generate_references.py (HTTPS API - 400 errors)
+│   └── generate_prompts_manual.py (creates prompt text files - WORKS)
+├── templates/
+│   ├── sfw_templates.json (Z-Image style prompts)
+│   ├── suggestive_templates.json
+│   ├── spicy_templates.json
+│   ├── nsfw_templates.json (explicit content)
+│   └── persona_template.json
+├── input/
+│   ├── personas/ (21 JSON files - char_001 to char_021 - ALL CREATED)
+│   └── reference_images/ (EMPTY - needs 63 images)
+├── generated_prompts/ (63 prompt files created - READY TO USE)
+│   └── char_001_ISABELLA_REYES_prompts.txt (etc for all 21)
+└── docs/
+    ├── README.md
+    ├── INSTALLATION.md
+    ├── MODELS.md
+    ├── USAGE.md
+    ├── Z_IMAGE_PROMPTING_GUIDE.md
+    ├── REFERENCE_IMAGES_GUIDE.md
+    └── FLUX_REFERENCE_GUIDE.md
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation)
+│   ├── master_batch_generator.py (all 21 characters automation)
+│   ├── convert_personas.py (text to JSON converter - WORKS)
+│   ├── organize_reference_images.py (verification tool - WORKS)
+│   ├── download_models.py (model downloader - WORKS)
+│   ├── install_everything.py (full installer - WORKS)
+│   ├── generate_references_zimage.py (API automation - 400 errors)
+│   ├── generate_refs_simple.py (simpler API - 400 errors)
+│   ├── auto_generate_references.py (HTTPS API - 400 errors)
+│   └── generate_prompts_manual.py (creates prompt text files - WORKS)
+├── templates/
+│   ├── sfw_templates.json (Z-Image style prompts)
+│   ├── suggestive_templates.json
+│   ├── spicy_templates.json
+│   ├── nsfw_templates.json (explicit content)
+│   └── persona_template.json
+├── input/
+│   ├── personas/ (21 JSON files - char_001 to char_021 - ALL CREATED)
+│   └── reference_images/ (EMPTY - needs 63 images)
+├── generated_prompts/ (63 prompt files created - READY TO USE)
+│   └── char_001_ISABELLA_REYES_prompts.txt (etc for all 21)
+└── docs/
+    ├── README.md
+    ├── INSTALLATION.md
+    ├── MODELS.md
+    ├── USAGE.md
+    ├── Z_IMAGE_PROMPTING_GUIDE.md
+    ├── REFERENCE_IMAGES_GUIDE.md
+    └── FLUX_REFERENCE_GUIDE.md
+"Prompt outputs failed validation: Required input is missing: images"
+SaveImage: - Required input is
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation)
+│   ├── master_batch_generator.py (all 21 characters automation)
+│   ├── convert_personas.py (text to JSON converter - WORKS)
+│   ├── organize_reference_images.py (verification tool - WORKS)
+│   ├── download_models.py (model downloader - WORKS)
+│   ├── install_everything.py (full installer - WORKS)
+│   ├── generate_references_zimage.py (API automation - 400 errors)
+│   ├── generate_refs_simple.py (simpler API - 400 errors)
+│   ├── auto_generate_references.py (HTTPS API - 400 errors)
+│   └── generate_prompts_manual.py (creates prompt text files - WORKS)
+├── templates/
+│   ├── sfw_templates.json (Z-Image style prompts)
+│   ├── suggestive_templates.json
+│   ├── spicy_templates.json
+│   ├── nsfw_templates.json (explicit content)
+│   └── persona_template.json
+├── input/
+│   ├── personas/ (21 JSON files - char_001 to char_021 - ALL CREATED)
+│   └── reference_images/ (EMPTY - needs 63 images)
+├── generated_prompts/ (63 prompt files created - READY TO USE)
+│   └── char_001_ISABELLA_REYES_prompts.txt (etc for all 21)
+└── docs/
+    ├── README.md
+    ├── INSTALLATION.md
+    ├── MODELS.md
+    ├── USAGE.md
+    ├── Z_IMAGE_PROMPTING_GUIDE.md
+    ├── REFERENCE_IMAGES_GUIDE.md
+    └── FLUX_REFERENCE_GUIDE.md
+"Prompt outputs failed validation: Required input is missing: images"
+SaveImage: - Required input is missing: images
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation)
+│   ├── master_batch_generator.py (all 21 characters automation)
+│   ├── convert_personas.py (text to JSON converter - WORKS)
+│   ├── organize_reference_images.py (verification tool - WORKS)
+│   ├── download_models.py (model downloader - WORKS)
+│   ├── install_everything.py (full installer - WORKS)
+│   ├── generate_references_zimage.py (API automation - 400 errors)
+│   ├── generate_refs_simple.py (simpler API - 400 errors)
+│   ├── auto_generate_references.py (HTTPS API - 400 errors)
+│   └── generate_prompts_manual.py (creates prompt text files - WORKS)
+├── templates/
+│   ├── sfw_templates.json (Z-Image style prompts)
+│   ├── suggestive_templates.json
+│   ├── spicy_templates.json
+│   ├── nsfw_templates.json (explicit content)
+│   └── persona_template.json
+├── input/
+│   ├── personas/ (21 JSON files - char_001 to char_021 - ALL CREATED)
+│   └── reference_images/ (EMPTY - needs 63 images)
+├── generated_prompts/ (63 prompt files created - READY TO USE)
+│   └── char_001_ISABELLA_REYES_prompts.txt (etc for all 21)
+└── docs/
+    ├── README.md
+    ├── INSTALLATION.md
+    ├── MODELS.md
+    ├── USAGE.md
+    ├── Z_IMAGE_PROMPTING_GUIDE.md
+    ├── REFERENCE_IMAGES_GUIDE.md
+    └── FLUX_REFERENCE_GUIDE.md
+"Prompt outputs failed validation: Required input is missing: images"
+SaveImage: - Required input is missing: images
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation)
+│   ├── master_batch_generator.py (all 21 characters automation)
+│   ├── convert_personas.py (text to JSON converter - WORKS)
+│   ├── organize_reference_images.py (verification tool - WORKS)
+│   ├── download_models.py (model downloader - WORKS)
+│   ├── install_everything.py (full installer - WORKS)
+│   ├── generate_references_zimage.py (API automation - 400 errors)
+│   ├── generate_refs_simple.py (simpler API - 400 errors)
+│   ├── auto_generate_references.py (HTTPS API - 400 errors)
+│   └── generate_prompts_manual.py (creates prompt text files - WORKS)
+├── templates/
+│   ├── sfw_templates.json (Z-Image style prompts)
+│   ├── suggestive_templates.json
+│   ├── spicy_templates.json
+│   ├── nsfw_templates.json (explicit content)
+│   └── persona_template.json
+├── input/
+│   ├── personas/ (21 JSON files - char_001 to char_021 - ALL CREATED)
+│   └── reference_images/ (EMPTY - needs 63 images)
+├── generated_prompts/ (63 prompt files created - READY TO USE)
+│   └── char_001_ISABELLA_REYES_prompts.txt (etc for all 21)
+└── docs/
+    ├── README.md
+    ├── INSTALLATION.md
+    ├── MODELS.md
+    ├── USAGE.md
+    ├── Z_IMAGE_PROMPTING_GUIDE.md
+    ├── REFERENCE_IMAGES_GUIDE.md
+    └── FLUX_REFERENCE_GUIDE.md
+"Prompt outputs failed validation: Required input is missing: images"
+SaveImage: - Required input is missing: images
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation)
+│   ├── master_batch_generator.py (all 21 characters automation)
+│   ├── convert_personas.py (text to JSON converter - WORKS)
+│   ├── organize_reference_images.py (verification tool - WORKS)
+│   ├── download_models.py (model downloader - WORKS)
+│   ├── install_everything.py (full installer - WORKS)
+│   ├── generate_references_zimage.py (API automation - 400 errors)
+│   ├── generate_refs_simple.py (simpler API - 400 errors)
+│   ├── auto_generate_references.py (HTTPS API - 400 errors)
+│   └── generate_prompts_manual.py (creates prompt text files - WORKS)
+├── templates/
+│   ├── sfw_templates.json (Z-Image style prompts)
+│   ├── suggestive_templates.json
+│   ├── spicy_templates.json
+│   ├── nsfw_templates.json (explicit content)
+│   └── persona_template.json
+├── input/
+│   ├── personas/ (21 JSON files - char_001 to char_021 - ALL CREATED)
+│   └── reference_images/ (EMPTY - needs 63 images)
+├── generated_prompts/ (63 prompt files created - READY TO USE)
+│   └── char_001_ISABELLA_REYES_prompts.txt (etc for all 21)
+└── docs/
+    ├── README.md
+    ├── INSTALLATION.md
+    ├── MODELS.md
+    ├── USAGE.md
+    ├── Z_IMAGE_PROMPTING_GUIDE.md
+    ├── REFERENCE_IMAGES_GUIDE.md
+    └── FLUX_REFERENCE_GUIDE.md
+"Prompt outputs failed validation: Required input is missing: images"
+SaveImage: - Required input is missing: images
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation)
+│   ├── master_batch_generator.py (all 21 characters automation)
+│   ├── convert_personas.py (text to JSON converter - WORKS)
+│   ├── organize_reference_images.py (verification tool - WORKS)
+│   ├── download_models.py (model downloader - WORKS)
+│   ├── install_everything.py (full installer - WORKS)
+│   ├── generate_references_zimage.py (API automation - 400 errors)
+│   ├── generate_refs_simple.py (simpler API - 400 errors)
+│   ├── auto_generate_references.py (HTTPS API - 400 errors)
+│   └── generate_prompts_manual.py (creates prompt text files - WORKS)
+├── templates/
+│   ├── sfw_templates.json (Z-Image style prompts)
+│   ├── suggestive_templates.json
+│   ├── spicy_templates.json
+│   ├── nsfw_templates.json (explicit content)
+│   └── persona_template.json
+├── input/
+│   ├── personas/ (21 JSON files - char_001 to char_021 - ALL CREATED)
+│   └── reference_images/ (EMPTY - needs 63 images)
+├── generated_prompts/ (63 prompt files created - READY TO USE)
+│   └── char_001_ISABELLA_REYES_prompts.txt (etc for all 21)
+└── docs/
+    ├── README.md
+    ├── INSTALLATION.md
+    ├── MODELS.md
+    ├── USAGE.md
+    ├── Z_IMAGE_PROMPTING_GUIDE.md
+    ├── REFERENCE_IMAGES_GUIDE.md
+    └── FLUX_REFERENCE_GUIDE.md
+"Prompt outputs failed validation: Required input is missing: images"
+SaveImage: - Required input is missing: images
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation)
+│   ├── master_batch_generator.py (all 21 characters automation)
+│   ├── convert_personas.py (text to JSON converter - WORKS)
+│   ├── organize_reference_images.py (verification tool - WORKS)
+│   ├── download_models.py (model downloader - WORKS)
+│   ├── install_everything.py (full installer - WORKS)
+│   ├── generate_references_zimage.py (API automation - 400 errors)
+│   ├── generate_refs_simple.py (simpler API - 400 errors)
+│   ├── auto_generate_references.py (HTTPS API - 400 errors)
+│   └── generate_prompts_manual.py (creates prompt text files - WORKS)
+├── templates/
+│   ├── sfw_templates.json (Z-Image style prompts)
+│   ├── suggestive_templates.json
+│   ├── spicy_templates.json
+│   ├── nsfw_templates.json (explicit content)
+│   └── persona_template.json
+├── input/
+│   ├── personas/ (21 JSON files - char_001 to char_021 - ALL CREATED)
+│   └── reference_images/ (EMPTY - needs 63 images)
+├── generated_prompts/ (63 prompt files created - READY TO USE)
+│   └── char_001_ISABELLA_REYES_prompts.txt (etc for all 21)
+└── docs/
+    ├── README.md
+    ├── INSTALLATION.md
+    ├── MODELS.md
+    ├── USAGE.md
+    ├── Z_IMAGE_PROMPTING_GUIDE.md
+    ├── REFERENCE_IMAGES_GUIDE.md
+    └── FLUX_REFERENCE_GUIDE.md
+"Prompt outputs failed validation: Required input is missing: images"
+SaveImage: - Required input is missing: images
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation)
+│   ├── master_batch_generator.py (all 21 characters automation)
+│   ├── convert_personas.py (text to JSON converter - WORKS)
+│   ├── organize_reference_images.py (verification tool - WORKS)
+│   ├── download_models.py (model downloader - WORKS)
+│   ├── install_everything.py (full installer - WORKS)
+│   ├── generate_references_zimage.py (API automation - 400 errors)
+│   ├── generate_refs_simple.py (simpler API - 400 errors)
+│   ├── auto_generate_references.py (HTTPS API - 400 errors)
+│   └── generate_prompts_manual.py (creates prompt text files - WORKS)
+├── templates/
+│   ├── sfw_templates.json (Z-Image style prompts)
+│   ├── suggestive_templates.json
+│   ├── spicy_templates.json
+│   ├── nsfw_templates.json (explicit content)
+│   └── persona_template.json
+├── input/
+│   ├── personas/ (21 JSON files - char_001 to char_021 - ALL CREATED)
+│   └── reference_images/ (EMPTY - needs 63 images)
+├── generated_prompts/ (63 prompt files created - READY TO USE)
+│   └── char_001_ISABELLA_REYES_prompts.txt (etc for all 21)
+└── docs/
+    ├── README.md
+    ├── INSTALLATION.md
+    ├── MODELS.md
+    ├── USAGE.md
+    ├── Z_IMAGE_PROMPTING_GUIDE.md
+    ├── REFERENCE_IMAGES_GUIDE.md
+    └── FLUX_REFERENCE_GUIDE.md
+"Prompt outputs failed validation: Required input is missing: images"
+SaveImage: - Required input is missing: images
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation)
+│   ├── master_batch_generator.py (all 21 characters automation)
+│   ├── convert_personas.py (text to JSON converter - WORKS)
+│   ├── organize_reference_images.py (verification tool - WORKS)
+│   ├── download_models.py (model downloader - WORKS)
+│   ├── install_everything.py (full installer - WORKS)
+│   ├── generate_references_zimage.py (API automation - 400 errors)
+│   ├── generate_refs_simple.py (simpler API - 400 errors)
+│   ├── auto_generate_references.py (HTTPS API - 400 errors)
+│   └── generate_prompts_manual.py (creates prompt text files - WORKS)
+├── templates/
+│   ├── sfw_templates.json (Z-Image style prompts)
+│   ├── suggestive_templates.json
+│   ├── spicy_templates.json
+│   ├── nsfw_templates.json (explicit content)
+│   └── persona_template.json
+├── input/
+│   ├── personas/ (21 JSON files - char_001 to char_021 - ALL CREATED)
+│   └── reference_images/ (EMPTY - needs 63 images)
+├── generated_prompts/ (63 prompt files created - READY TO USE)
+│   └── char_001_ISABELLA_REYES_prompts.txt (etc for all 21)
+└── docs/
+    ├── README.md
+    ├── INSTALLATION.md
+    ├── MODELS.md
+    ├── USAGE.md
+    ├── Z_IMAGE_PROMPTING_GUIDE.md
+    ├── REFERENCE_IMAGES_GUIDE.md
+    └── FLUX_REFERENCE_GUIDE.md
+"Prompt outputs failed validation: Required input is missing: images"
+SaveImage: - Required input is missing: images
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation)
+│   ├── master_batch_generator.py (all 21 characters automation)
+│   ├── convert_personas.py (text to JSON converter - WORKS)
+│   ├── organize_reference_images.py (verification tool - WORKS)
+│   ├── download_models.py (model downloader - WORKS)
+│   ├── install_everything.py (full installer - WORKS)
+│   ├── generate_references_zimage.py (API automation - 400 errors)
+│   ├── generate_refs_simple.py (simpler API - 400 errors)
+│   ├── auto_generate_references.py (HTTPS API - 400 errors)
+│   └── generate_prompts_manual.py (creates prompt text files - WORKS)
+├── templates/
+│   ├── sfw_templates.json (Z-Image style prompts)
+│   ├── suggestive_templates.json
+│   ├── spicy_templates.json
+│   ├── nsfw_templates.json (explicit content)
+│   └── persona_template.json
+├── input/
+│   ├── personas/ (21 JSON files - char_001 to char_021 - ALL CREATED)
+│   └── reference_images/ (EMPTY - needs 63 images)
+├── generated_prompts/ (63 prompt files created - READY TO USE)
+│   └── char_001_ISABELLA_REYES_prompts.txt (etc for all 21)
+└── docs/
+    ├── README.md
+    ├── INSTALLATION.md
+    ├── MODELS.md
+    ├── USAGE.md
+    ├── Z_IMAGE_PROMPTING_GUIDE.md
+    ├── REFERENCE_IMAGES_GUIDE.md
+    └── FLUX_REFERENCE_GUIDE.md
+"Prompt outputs failed validation: Required input is missing: images"
+SaveImage: - Required input is missing: images
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation)
+│   ├── master_batch_generator.py (all 21 characters automation)
+│   ├── convert_personas.py (text to JSON converter - WORKS)
+│   ├── organize_reference_images.py (verification tool - WORKS)
+│   ├── download_models.py (model downloader - WORKS)
+│   ├── install_everything.py (full installer - WORKS)
+│   ├── generate_references_zimage.py (API automation - 400 errors)
+│   ├── generate_refs_simple.py (simpler API - 400 errors)
+│   ├── auto_generate_references.py (HTTPS API - 400 errors)
+│   └── generate_prompts_manual.py (creates prompt text files - WORKS)
+├── templates/
+│   ├── sfw_templates.json (Z-Image style prompts)
+│   ├── suggestive_templates.json
+│   ├── spicy_templates.json
+│   ├── nsfw_templates.json (explicit content)
+│   └── persona_template.json
+├── input/
+│   ├── personas/ (21 JSON files - char_001 to char_021 - ALL CREATED)
+│   └── reference_images/ (EMPTY - needs 63 images)
+├── generated_prompts/ (63 prompt files created - READY TO USE)
+│   └── char_001_ISABELLA_REYES_prompts.txt (etc for all 21)
+└── docs/
+    ├── README.md
+    ├── INSTALLATION.md
+    ├── MODELS.md
+    ├── USAGE.md
+    ├── Z_IMAGE_PROMPTING_GUIDE.md
+    ├── REFERENCE_IMAGES_GUIDE.md
+    └── FLUX_REFERENCE_GUIDE.md
+"Prompt outputs failed validation: Required input is missing: images"
+SaveImage: - Required input is missing: images
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation)
+│   ├── master_batch_generator.py (all 21 characters automation)
+│   ├── convert_personas.py (text to JSON converter - WORKS)
+│   ├── organize_reference_images.py (verification tool - WORKS)
+│   ├── download_models.py (model downloader - WORKS)
+│   ├── install_everything.py (full installer - WORKS)
+│   ├── generate_references_zimage.py (API automation - 400 errors)
+│   ├── generate_refs_simple.py (simpler API - 400 errors)
+│   ├── auto_generate_references.py (HTTPS API - 400 errors)
+│   └── generate_prompts_manual.py (creates prompt text files - WORKS)
+├── templates/
+│   ├── sfw_templates.json (Z-Image style prompts)
+│   ├── suggestive_templates.json
+│   ├── spicy_templates.json
+│   ├── nsfw_templates.json (explicit content)
+│   └── persona_template.json
+├── input/
+│   ├── personas/ (21 JSON files - char_001 to char_021 - ALL CREATED)
+│   └── reference_images/ (EMPTY - needs 63 images)
+├── generated_prompts/ (63 prompt files created - READY TO USE)
+│   └── char_001_ISABELLA_REYES_prompts.txt (etc for all 21)
+└── docs/
+    ├── README.md
+    ├── INSTALLATION.md
+    ├── MODELS.md
+    ├── USAGE.md
+    ├── Z_IMAGE_PROMPTING_GUIDE.md
+    ├── REFERENCE_IMAGES_GUIDE.md
+    └── FLUX_REFERENCE_GUIDE.md
+"Prompt outputs failed validation: Required input is missing: images"
+SaveImage: - Required input is missing: images
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation)
+│   ├── master_batch_generator.py (all 21 characters automation)
+│   ├── convert_personas.py (text to JSON converter - WORKS)
+│   ├── organize_reference_images.py (verification tool - WORKS)
+│   ├── download_models.py (model downloader - WORKS)
+│   ├── install_everything.py (full installer - WORKS)
+│   ├── generate_references_zimage.py (API automation - 400 errors)
+│   ├── generate_refs_simple.py (simpler API - 400 errors)
+│   ├── auto_generate_references.py (HTTPS API - 400 errors)
+│   └── generate_prompts_manual.py (creates prompt text files - WORKS)
+├── templates/
+│   ├── sfw_templates.json (Z-Image style prompts)
+│   ├── suggestive_templates.json
+│   ├── spicy_templates.json
+│   ├── nsfw_templates.json (explicit content)
+│   └── persona_template.json
+├── input/
+│   ├── personas/ (21 JSON files - char_001 to char_021 - ALL CREATED)
+│   └── reference_images/ (EMPTY - needs 63 images)
+├── generated_prompts/ (63 prompt files created - READY TO USE)
+│   └── char_001_ISABELLA_REYES_prompts.txt (etc for all 21)
+└── docs/
+    ├── README.md
+    ├── INSTALLATION.md
+    ├── MODELS.md
+    ├── USAGE.md
+    ├── Z_IMAGE_PROMPTING_GUIDE.md
+    ├── REFERENCE_IMAGES_GUIDE.md
+    └── FLUX_REFERENCE_GUIDE.md
+"Prompt outputs failed validation: Required input is missing: images"
+SaveImage: - Required input is missing: images
+C:\## Super Factory - Open Code ##\
+├── workflows/
+│   ├── master_character_generation_workflow.json (bulk generation with IPAdapter)
+│   ├── batch_reference_generator.json (reference gen - has connection issues)
+│   ├── easy_reference_generator.json (reference gen - editable prompts)
+│   ├── fixed_reference_generator.json (reference gen - separate save nodes)
+│   └── master_automated_workflow.json (full automation - too complex)
+├── scripts/
+│   ├── batch_generator.py (bulk generation automation)
+│   ├── master_batch_generator.py (all 21 characters automation)
+│   ├── convert_personas.py (text to JSON converter - WORKS)
+│   ├── organize_reference_images.py (verification tool - WORKS)
+│   ├── download_models.py (model downloader - WORKS)
+│   ├── install_everything.py (full installer - WORKS)
+│   ├── generate_references_zimage.py (API automation - 400 errors)
+│   ├── generate_refs_simple.py (simpler API - 400 errors)
+│   ├── auto_generate_references.py (HTTPS API - 400 errors)
+│   └── generate_prompts_manual.py (creates prompt text files - WORKS)
+├── templates/
+│   ├── sfw_templates.json (Z-Image style prompts)
+│   ├── suggestive_templates.json
+│   ├── spicy_templates.json
+│   ├── nsfw_templates.json (explicit content)
+│   └── persona_template.json
+├── input/
+│   ├── personas/ (21 JSON files - char_001 to char_021 - ALL CREATED)
+│   └── reference_images/ (EMPTY - needs 63 images)
+├── generated_prompts/ (63 prompt files created - READY TO USE)
+│   └── char_001_ISABELLA_REYES_prompts.txt (etc for all 21)
+└── docs/
+    ├── README.md
+    ├── INSTALLATION.md
+    ├── MODELS.md
+    ├── USAGE.md
+    ├── Z_IMAGE_PROMPTING_GUIDE.md
+    ├── REFERENCE_IMAGES_GUIDE.md
+    └── FLUX_REFERENCE_GUIDE.md
+🎯 CURRENT STATUS:
+✅ COMPLETED:
+
+21 character personas converted from text to JSON
+All required models downloaded (33GB) - Z-Image Base, Z-Image Turbo, IPAdapter, InstantID, ControlNet, etc.
+All 5 custom nodes installed (ComfyUI-Manager, IPAdapter_plus, InstantID, Impact-Pack, ControlNet-Aux)
+Master workflow for bulk generation created and working
+Prompt templates for all 4 content lanes (SFW/Suggestive/Spicy/NSFW)
+63 detailed reference prompts generated and saved in generated_prompts/ folder
+❌ NOT WORKING:
+
+API automation scripts (all getting 400 Bad Request errors)
+HTTPS connection to ComfyUI proxy via Python scripts
+Workflow automation for reference generation (connection issues)
+⚠️ IN PROGRESS:
+
+Manual reference image generation using ComfyUI workflow
+Need to generate 63 reference images (3 per character × 21 characters)
+Current attempt: Using workflows/fixed_reference_generator.json with editable prompts
+🔧 CURRENT ISSUE BEING SOLVED:
+User loaded workflows/fixed_reference_generator.json in ComfyUI and got error:
+
+"Prompt outputs failed validation: Required input is missing: images"
+SaveImage: - Required input is missing: images
+This means the VAEDecode → SaveImage connections aren't working properly in the workflow.
+
+🚀 IMMEDIATE NEXT STEP:
+Fix the reference generation workflow so it properly:
+
+Takes 3 editable prompts (front, angle, natural)
+Generates 3 images using Z-Image Base (12 steps)
+Saves all 3 images separately
+User can then rename them to char_XXX_face_01/02/03.png
+Alternative: Use completely manual approach - generate one image at a time using simple workflow, then repeat 63 times.
+
+📋 CHARACTER LIST TO GENERATE:
+char_001_ISABELLA_REYES (Latina Bikini) - START WITH THIS ONE
+char_002_ARABELLA_PEMBERTON-CLARKE (English Equestrian)
+char_003_GIADA_VALENTINI (Italian Flight Attendant) ... (21 total)
+🎯 DETAILED PROMPTS READY:
+All 63 prompts are in /workspace/## Super Factory - Open Code ##/generated_prompts/ Each character has a .txt file with 3 prompts (IMAGE 01, 02, 03)
+
+💻 ENVIRONMENT:
+RunPod instance with RTX 4090 (24GB VRAM)
+ComfyUI running at: https://ckjfp30o1vyjlw-8188.proxy.runpod.net/
+33GB models installed and working
+Z-Image Base and Turbo both available
+🎯 GOAL:
+Generate 63 reference images (3 per character) using detailed prompts, then use those with IPAdapter to bulk generate 16,800 images (800 per character across 4 lanes).
+
+❓ CURRENT QUESTION FOR NEW SESSION:
+How to fix the "Required input is missing: images" error in the ComfyUI workflow, or create a simpler working workflow for generating the 3 reference images per character.
+
+i thought we were using a different model for generating these images - not z i mage 
+I found it! The workflows are currently set to use Z-Image models (z_image_bf16.safetensors or z_image_base.safetensors).
+
+Available alternatives according to your docs:
+
+FLUX (flux1-dev-fp8.safetensors) - Higher quality, ~17GB, needs 16GB VRAM
+SDXL (sd_xl_base_1.0.safetensors) - ~6GB, standard alternative
+Which model did you want to use instead of Z-Image?
+
+Once you tell me, I can update all the workflows to use your preferred model. The system was originally designed for Z-Image, but we can switch to FLUX or SDXL if you have those models installed.
+
+i need to go out... please dont forget what stage we are at... 
+📌 CURRENT STATUS - DON'T FORGET!
+You're at the MODEL SELECTION DECISION POINT:
+
+✅ COMPLETED:
+
+21 character personas converted to JSON (char_001 to char_021)
+All required models downloaded (33GB)
+ComfyUI + custom nodes installed
+63 reference prompts generated and saved
+Workflow files created
+⚠️ PENDING DECISION:
+
+Need to choose: FLUX vs Z-Image vs SDXL
+All workflows currently set to Z-Image
+You mentioned you wanted a "different model" than Z-Image
+🎯 NEXT STEP:
+
+Decide which model to use (FLUX/SDXL/other?)
+I'll update workflows
+Generate 63 reference images (3 per character)
+Use those with IPAdapter to generate 16,800 images
+QUESTION WAITING FOR YOU: What model do you want to use instead of Z-Image?
+
+Have a great time out! 🚪

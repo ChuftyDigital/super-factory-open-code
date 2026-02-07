@@ -1,0 +1,225 @@
+{
+  "last_node_id": 15,
+  "last_link_id": 20,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "Note",
+      "pos": [50, 50],
+      "size": [800, 150],
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": ["AUTOMATED REFERENCE GENERATOR\n\n1. Edit CHARACTER_INFO node with your character details\n2. Click 'Queue Prompt'\n3. This generates ALL 3 reference images automatically\n4. Images saved with correct naming\n5. Repeat for next character\n\nNo manual work needed!"],
+      "title": "Instructions"
+    },
+    {
+      "id": 2,
+      "type": "StringConstant",
+      "pos": [50, 250],
+      "size": [600, 300],
+      "inputs": [],
+      "outputs": [{"name": "STRING", "type": "STRING", "links": [1, 2, 3]}],
+      "widgets_values": ["YUKI NAKAMURA|25|Japanese|Japanese|Dark brown|Long|Straight|Dark brown|Almond|Light with healthy glow|5'6|Athletic slim|Red highlights in hair"],
+      "title": "CHARACTER_INFO (Edit This)"
+    },
+    {
+      "id": 3,
+      "type": "CheckpointLoaderSimple",
+      "pos": [50, 600],
+      "size": [320, 100],
+      "inputs": [],
+      "outputs": [
+        {"name": "MODEL", "type": "MODEL", "links": [4, 5, 6]},
+        {"name": "CLIP", "type": "CLIP", "links": [7, 8, 9]},
+        {"name": "VAE", "type": "VAE", "links": [10, 11, 12]}
+      ],
+      "widgets_values": ["z_image_bf16.safetensors"],
+      "title": "Load Model"
+    },
+    {
+      "id": 4,
+      "type": "CLIPTextEncode",
+      "pos": [700, 250],
+      "size": [500, 200],
+      "inputs": [
+        {"name": "clip", "type": "CLIP", "link": 7},
+        {"name": "text", "type": "STRING", "link": 1}
+      ],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [13]}],
+      "widgets_values": ["Professional portrait front-facing, neutral expression, soft studio lighting"],
+      "title": "Prompt 1 (Front)"
+    },
+    {
+      "id": 5,
+      "type": "CLIPTextEncode",
+      "pos": [700, 500],
+      "size": [500, 200],
+      "inputs": [
+        {"name": "clip", "type": "CLIP", "link": 8},
+        {"name": "text", "type": "STRING", "link": 2}
+      ],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [14]}],
+      "widgets_values": ["Professional portrait three-quarter angle, slight smile, side lighting"],
+      "title": "Prompt 2 (Angle)"
+    },
+    {
+      "id": 6,
+      "type": "CLIPTextEncode",
+      "pos": [700, 750],
+      "size": [500, 200],
+      "inputs": [
+        {"name": "clip", "type": "CLIP", "link": 9},
+        {"name": "text", "type": "STRING", "link": 3}
+      ],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [15]}],
+      "widgets_values": ["Professional portrait natural pose, warm smile, window light"],
+      "title": "Prompt 3 (Natural)"
+    },
+    {
+      "id": 7,
+      "type": "CLIPTextEncode",
+      "pos": [50, 750],
+      "size": [400, 150],
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 7}],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [16, 17, 18]}],
+      "widgets_values": ["blurry, low quality, cartoon, anime, distorted face"],
+      "title": "Negative Prompt (All)"
+    },
+    {
+      "id": 8,
+      "type": "EmptyLatentImage",
+      "pos": [50, 950],
+      "size": [320, 110],
+      "inputs": [],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [19, 20, 21]}],
+      "widgets_values": [1024, 1024, 3],
+      "title": "Batch Size 3"
+    },
+    {
+      "id": 9,
+      "type": "KSampler",
+      "pos": [1300, 250],
+      "size": [320, 470],
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 4},
+        {"name": "positive", "type": "CONDITIONING", "link": 13},
+        {"name": "negative", "type": "CONDITIONING", "link": 16},
+        {"name": "latent_image", "type": "LATENT", "link": 19}
+      ],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [22]}],
+      "widgets_values": [11111, "randomize", 12, 1.0, "dpmpp_2m", "beta", 1.0, 1024, 1024],
+      "title": "Generate Image 1"
+    },
+    {
+      "id": 10,
+      "type": "KSampler",
+      "pos": [1300, 500],
+      "size": [320, 470],
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 5},
+        {"name": "positive", "type": "CONDITIONING", "link": 14},
+        {"name": "negative", "type": "CONDITIONING", "link": 17},
+        {"name": "latent_image", "type": "LATENT", "link": 20}
+      ],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [23]}],
+      "widgets_values": [22222, "randomize", 12, 1.0, "dpmpp_2m", "beta", 1.0, 1024, 1024],
+      "title": "Generate Image 2"
+    },
+    {
+      "id": 11,
+      "type": "KSampler",
+      "pos": [1300, 750],
+      "size": [320, 470],
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 6},
+        {"name": "positive", "type": "CONDITIONING", "link": 15},
+        {"name": "negative", "type": "CONDITIONING", "link": 18},
+        {"name": "latent_image", "type": "LATENT", "link": 21}
+      ],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [24]}],
+      "widgets_values": [33333, "randomize", 12, 1.0, "dpmpp_2m", "beta", 1.0, 1024, 1024],
+      "title": "Generate Image 3"
+    },
+    {
+      "id": 12,
+      "type": "VAEDecode",
+      "pos": [1700, 250],
+      "size": [210, 50],
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 22},
+        {"name": "vae", "type": "VAE", "link": 10}
+      ],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [25]}],
+      "title": "Decode 1"
+    },
+    {
+      "id": 13,
+      "type": "VAEDecode",
+      "pos": [1700, 500],
+      "size": [210, 50],
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 23},
+        {"name": "vae", "type": "VAE", "link": 11}
+      ],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [26]}],
+      "title": "Decode 2"
+    },
+    {
+      "id": 14,
+      "type": "VAEDecode",
+      "pos": [1700, 750],
+      "size": [210, 50],
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 24},
+        {"name": "vae", "type": "VAE", "link": 12}
+      ],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [27]}],
+      "title": "Decode 3"
+    },
+    {
+      "id": 15,
+      "type": "SaveImage",
+      "pos": [2000, 250],
+      "size": [320, 800],
+      "inputs": [
+        {"name": "images", "type": "IMAGE", "links": [25, 26, 27]}
+      ],
+      "outputs": [],
+      "widgets_values": ["reference_batch"],
+      "title": "Save All 3 Images"
+    }
+  ],
+  "links": [
+    [1, 2, 0, 4, 1, "STRING"],
+    [2, 2, 0, 5, 1, "STRING"],
+    [3, 2, 0, 6, 1, "STRING"],
+    [4, 3, 0, 9, 0, "MODEL"],
+    [5, 3, 0, 10, 0, "MODEL"],
+    [6, 3, 0, 11, 0, "MODEL"],
+    [7, 3, 1, 4, 0, "CLIP"],
+    [8, 3, 1, 5, 0, "CLIP"],
+    [9, 3, 1, 6, 0, "CLIP"],
+    [10, 3, 2, 12, 1, "VAE"],
+    [11, 3, 2, 13, 1, "VAE"],
+    [12, 3, 2, 14, 1, "VAE"],
+    [13, 4, 0, 9, 1, "CONDITIONING"],
+    [14, 5, 0, 10, 1, "CONDITIONING"],
+    [15, 6, 0, 11, 1, "CONDITIONING"],
+    [16, 7, 0, 9, 2, "CONDITIONING"],
+    [17, 7, 0, 10, 2, "CONDITIONING"],
+    [18, 7, 0, 11, 2, "CONDITIONING"],
+    [19, 8, 0, 9, 3, "LATENT"],
+    [20, 8, 0, 10, 3, "LATENT"],
+    [21, 8, 0, 11, 3, "LATENT"],
+    [22, 9, 0, 12, 0, "LATENT"],
+    [23, 10, 0, 13, 0, "LATENT"],
+    [24, 11, 0, 14, 0, "LATENT"],
+    [25, 12, 0, 15, 0, "IMAGE"],
+    [26, 13, 0, 15, 0, "IMAGE"],
+    [27, 14, 0, 15, 0, "IMAGE"]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

@@ -1,0 +1,90 @@
+{
+  "id": "super-factory-flux-rtx5090",
+  "name": "Super Factory - FLUX Reference Generator (RTX 5090)",
+  "description": "Complete AI Model Character Generation System with RTX 5090 optimizations. Generates 63 premium reference images using FLUX.1 Dev FP8. Includes cinema-grade prompt automation and ComfyUI with Blackwell architecture support.",
+  "category": "AI/ML",
+  "tags": ["ComfyUI", "FLUX", "RTX5090", "AI-Image-Generation", "Character-Generation"],
+  "gpu": {
+    "type": "NVIDIA RTX 5090",
+    "memory": "32GB GDDR7",
+    "architecture": "Blackwell (sm_120)"
+  },
+  "container": {
+    "image": "nvcr.io/nvidia/pytorch:25.01-py3",
+    "env": [
+      {
+        "key": "CUDA_VERSION",
+        "value": "12.8"
+      },
+      {
+        "key": "PYTORCH_VERSION",
+        "value": "nightly-cu128"
+      },
+      {
+        "key": "PYTHON_VERSION",
+        "value": "3.10"
+      },
+      {
+        "key": "COMFYUI_PATH",
+        "value": "/workspace/ComfyUI"
+      },
+      {
+        "key": "PROJECT_PATH",
+        "value": "/workspace/super-factory-open-code"
+      },
+      {
+        "key": "PYTORCH_CUDA_ALLOC_CONF",
+        "value": "max_split_size_mb:512"
+      }
+    ],
+    "ports": [
+      {
+        "port": 8188,
+        "protocol": "http",
+        "description": "ComfyUI Web Interface"
+      },
+      {
+        "port": 22,
+        "protocol": "tcp",
+        "description": "SSH Access"
+      }
+    ]
+  },
+  "storage": {
+    "containerDisk": 50,
+    "volumeSize": 100
+  },
+  "startupScript": {
+    "type": "bash",
+    "script": "#!/bin/bash\nset -e\n\necho \"========================================\"\necho \"Super Factory - RTX 5090 Setup\"\necho \"FLUX Reference Generator\"\necho \"========================================\"\n\n# Colors\nGREEN='\\033[0;32m'\nYELLOW='\\033[1;33m'\nNC='\\033[0m'\n\n# Configuration\nPROJECT_DIR=\"/workspace/super-factory-open-code\"\nCOMFYUI_DIR=\"/workspace/ComfyUI\"\n\necho -e \"${YELLOW}[1/8] Checking GPU...${NC}\"\nnvidia-smi\nGPU_NAME=$(nvidia-smi --query-gpu=name --format=csv,noheader)\necho -e \"${GREEN}✓ GPU: $GPU_NAME${NC}\"\n\necho -e \"${YELLOW}[2/8] Setting up PyTorch with CUDA 12.8...${NC}\"\npython3 -m pip install --upgrade pip\npython3 -m pip uninstall -y torch torchvision torchaudio || true\npython3 -m pip install --pre torch torchvision torchaudio --index-url https://download.pytorch.org/whl/nightly/cu128\necho -e \"${GREEN}✓ PyTorch nightly with CUDA 12.8 installed${NC}\"\n\necho -e \"${YELLOW}[3/8] Verifying installation...${NC}\"\npython3 -c \"import torch; print(f'PyTorch: {torch.__version__}'); print(f'CUDA: {torch.version.cuda}'); print(f'Device: {torch.cuda.get_device_name(0)}')\"\necho -e \"${GREEN}✓ Verification complete${NC}\"\n\necho -e \"${YELLOW}[4/8] Cloning repository...${NC}\"\nif [ ! -d \"$PROJECT_DIR\" ]; then\n  cd /workspace\n  git clone https://github.com/yourusername/super-factory-open-code.git \"$PROJECT_DIR\" || echo \"Please clone your repository manually\"\nfi\necho -e \"${GREEN}✓ Repository ready${NC}\"\n\necho -e \"${YELLOW}[5/8] Installing/Updating ComfyUI...${NC}\"\nif [ ! -d \"$COMFYUI_DIR\" ]; then\n  git clone https://github.com/comfyanonymous/ComfyUI.git \"$COMFYUI_DIR\"\nfi\ncd \"$COMFYUI_DIR\"\ngit pull\npython3 -m pip install -r requirements.txt\necho -e \"${GREEN}✓ ComfyUI installed${NC}\"\n\necho -e \"${YELLOW}[6/8] Installing custom nodes...${NC}\"\nmkdir -p \"$COMFYUI_DIR/custom_nodes\"\ncd \"$COMFYUI_DIR/custom_nodes\"\n\n# WAS Node Suite\nif [ ! -d \"was-node-suite-comfyui\" ]; then\n  git clone https://github.com/WASasquatch/was-node-suite-comfyui.git\n  cd was-node-suite-comfyui\n  python3 -m pip install -r requirements.txt\n  cd ..\nfi\n\n# ComfyUI-Manager\nif [ ! -d \"ComfyUI-Manager\" ]; then\n  git clone https://github.com/ltdrdata/ComfyUI-Manager.git\nfi\n\necho -e \"${GREEN}✓ Custom nodes installed${NC}\"\n\necho -e \"${YELLOW}[7/8] Installing Triton for Blackwell...${NC}\"\npython3 -m pip install -U --pre triton\necho -e \"${GREEN}✓ Triton updated${NC}\"\n\necho -e \"${YELLOW}[8/8] Creating optimized launch script...${NC}\"\ncat > \"$COMFYUI_DIR/start_rtx5090.sh\" << 'EOFSCRIPT'\n#!/bin/bash\ncd \"$(dirname \"\$0\")\"\necho \"Starting ComfyUI on RTX 5090...\"\necho \"Blackwell Architecture - CUDA 12.8\"\n\nexport CUDA_VISIBLE_DEVICES=0\nexport PYTORCH_CUDA_ALLOC_CONF=\"max_split_size_mb:512\"\n\npython main.py \\\n    --listen 0.0.0.0 \\\n    --port 8188 \\\n    --highvram \\\n    --fp8_e4m3fn-unet \\\n    --fp8_e5m2-unet \\\n    --bf16-unet \\\n    --disable-xformers \\\n    \"\$@\"\nEOFSCRIPT\nchmod +x \"$COMFYUI_DIR/start_rtx5090.sh\"\necho -e \"${GREEN}✓ Launch script created${NC}\"\n\necho \"\"\necho \"========================================\"\necho -e \"${GREEN}SETUP COMPLETE!${NC}\"\necho \"========================================\"\necho \"\"\necho \"Next steps:\"\necho \"1. Download FLUX model:\"\necho \"   cd $COMFYUI_DIR/models/checkpoints\"\necho \"   wget -c 'https://huggingface.co/Kijai/flux-fp8/resolve/main/flux1-dev-fp8.safetensors'\"\necho \"\"\necho \"2. Generate prompts:\"\necho \"   cd $PROJECT_DIR\"\necho \"   python3 scripts/generate_premium_prompts.py\"\necho \"\"\necho \"3. Start ComfyUI:\"\necho \"   cd $COMFYUI_DIR\"\necho \"   ./start_rtx5090.sh\"\necho \"\"\necho \"4. Access ComfyUI at: http://your-pod-ip:8188\"\necho \"========================================\"\n"
+  },
+  "requirements": {
+    "minGpuMemory": 32,
+    "recommendedGpu": "NVIDIA RTX 5090",
+    "minDiskSpace": 50,
+    "internet": true
+  },
+  "postDeployInstructions": {
+    "markdown": "## 🚀 Setup Complete!\n\nYour RTX 5090 FLUX Reference Generator is ready.\n\n### Quick Start:\n\n1. **Download FLUX Model** (17GB):\n   ```bash\n   cd /workspace/ComfyUI/models/checkpoints\n   wget -c 'https://huggingface.co/Kijai/flux-fp8/resolve/main/flux1-dev-fp8.safetensors'\n   ```\n\n2. **Generate Premium Prompts**:\n   ```bash\n   cd /workspace/super-factory-open-code\n   python3 scripts/generate_premium_prompts.py\n   ```\n\n3. **Start ComfyUI**:\n   ```bash\n   cd /workspace/ComfyUI\n   ./start_rtx5090.sh\n   ```\n\n4. **Access ComfyUI**: Click the \"Connect\" button above and use Port 8188\n\n### Load Workflow:\n- In ComfyUI, click **Load**\n- Select: `/workspace/super-factory-open-code/workflows/rtx5090_flux_premium_automated.json`\n\n### Generate Reference Images:\n- Set **Character Selector** to 1-21\n- Click **Queue Prompt**\n- Each character takes ~45-60 seconds (3 images)\n\n### Performance:\n- **Per Image**: ~15-20 seconds\n- **Per Character**: ~45-60 seconds\n- **All 63 Images**: ~15-20 minutes\n\n### Need Help?\n- Check: `/workspace/super-factory-open-code/docs/RTX5090_RUNPOD_GUIDE.md`\n- ComfyUI Discussion: https://github.com/Comfy-Org/ComfyUI/discussions/6643\n\n---\n\n**⚠️ Important:**\n- CUDA 12.8 is pre-installed\n- PyTorch nightly with cu128 is configured\n- SageAttention is disabled (causes errors on 5090)\n- xformers is disabled (incompatible)\n- FP8 support is enabled for 2x speedup"
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Super Factory",
+    "created": "2025-02-07",
+    "updated": "2025-02-07",
+    "license": "MIT"
+  },
+  "advanced": {
+    "dockerArgs": [
+      "--gpus=all",
+      "--shm-size=16gb"
+    ],
+    "volumes": [
+      {
+        "name": "workspace",
+        "path": "/workspace",
+        "size": 100
+      }
+    ]
+  }
+}
